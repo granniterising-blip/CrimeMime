@@ -1,0 +1,5951 @@
+{
+  "levels": [
+    {
+      "name": "Level 1",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        }
+      ]
+    },
+    {
+      "name": "Level 2",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        }
+      ]
+    },
+    {
+      "name": "Level 3",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 0,
+          "br": 0
+        },
+        {
+          "type": "EXIT",
+          "bc": 13,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        }
+      ]
+    },
+    {
+      "name": "Level 4",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 1
+        },
+        {
+          "type": "DOOR",
+          "bc": 8,
+          "br": 5,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "EXIT",
+          "bc": 9,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 4
+        },
+        {
+          "type": "BUTTON",
+          "c": 13,
+          "r": 6,
+          "num": 1,
+          "btnType": "single"
+        }
+      ]
+    },
+    {
+      "name": "Level 5",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 4
+        },
+        {
+          "type": "EXIT",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "BUTTON",
+          "c": 38,
+          "r": 12,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "DOOR",
+          "bc": 3,
+          "br": 5,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "PLAYER",
+          "bc": 6,
+          "br": 5
+        }
+      ]
+    },
+    {
+      "name": "Level 6",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 3
+        },
+        {
+          "type": "DOOR",
+          "bc": 4,
+          "br": 5,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 0
+        },
+        {
+          "type": "BUTTON",
+          "c": 16,
+          "r": 3,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 0
+        }
+      ]
+    },
+    {
+      "name": "Level 7",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 0
+        },
+        {
+          "type": "DOOR",
+          "bc": 12,
+          "br": 3,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "BUTTON",
+          "c": 31,
+          "r": 3,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "EXIT",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        }
+      ]
+    },
+    {
+      "name": "Level 8",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "EXIT",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "LASER",
+          "c": 41,
+          "r": 16,
+          "dir": "L"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 2
+        },
+        {
+          "type": "LASER",
+          "c": 31,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "LASER",
+          "c": 41,
+          "r": 14,
+          "dir": "L"
+        },
+        {
+          "type": "LASER",
+          "c": 41,
+          "r": 12,
+          "dir": "L"
+        },
+        {
+          "type": "LASER",
+          "c": 41,
+          "r": 10,
+          "dir": "L"
+        },
+        {
+          "type": "LASER",
+          "c": 33,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 35,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 37,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 39,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 29,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 27,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 25,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 23,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 21,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 9,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        }
+      ]
+    },
+    {
+      "name": "Level 9",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 3
+        },
+        {
+          "type": "EXIT",
+          "bc": 8,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "LASER",
+          "c": 21,
+          "r": 10,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 21,
+          "r": 14,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 29,
+          "r": 12,
+          "dir": "L"
+        },
+        {
+          "type": "LASER",
+          "c": 29,
+          "r": 16,
+          "dir": "L"
+        }
+      ]
+    },
+    {
+      "name": "Level 10",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "DOOR",
+          "bc": 9,
+          "br": 5,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "BUTTON",
+          "c": 24,
+          "r": 12,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 3
+        },
+        {
+          "type": "DOOR",
+          "bc": 9,
+          "br": 4,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "LASER",
+          "c": 32,
+          "r": 13,
+          "dir": "L"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "EXIT",
+          "bc": 12,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        }
+      ]
+    },
+    {
+      "name": "Level 11",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "GUARD",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 3,
+          "br": 4
+        },
+        {
+          "type": "EXIT",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        }
+      ]
+    },
+    {
+      "name": "Level 12",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLAYER",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "EXIT",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "GUARD",
+          "bc": 7,
+          "br": 5
+        }
+      ]
+    },
+    {
+      "name": "Level 13",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "GUARD",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 3,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 11,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLAYER",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        }
+      ]
+    },
+    {
+      "name": "Level 14",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLAYER",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "LASER",
+          "c": 16,
+          "r": 11,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 11,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 22,
+          "r": 11,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 25,
+          "r": 11,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 28,
+          "r": 11,
+          "dir": "U"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "LASER",
+          "c": 34,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 2
+        }
+      ]
+    },
+    {
+      "name": "Level 15",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "PLAYER",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "DOOR",
+          "bc": 3,
+          "br": 7,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "LASER",
+          "c": 34,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 40,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "DOOR",
+          "bc": 9,
+          "br": 3,
+          "num": 2,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "BUTTON",
+          "c": 22,
+          "r": 17,
+          "num": 2,
+          "btnType": "toggle"
+        },
+        {
+          "type": "DOOR",
+          "bc": 11,
+          "br": 3,
+          "num": 2,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "DOOR",
+          "bc": 13,
+          "br": 3,
+          "num": 2,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "GUARD",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "EXIT",
+          "bc": 8,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "GUARD",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "LASER",
+          "c": 28,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "BUTTON",
+          "c": 7,
+          "r": 3,
+          "num": 1,
+          "btnType": "single"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 4,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 7,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 10,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 13,
+          "dir": "R"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        }
+      ]
+    },
+    {
+      "name": "Level 16",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "DOOR",
+          "bc": 2,
+          "br": 3,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "BUTTON",
+          "c": 7,
+          "r": 14,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLAYER",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "GUARD",
+          "bc": 2,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 0
+        },
+        {
+          "type": "LASER",
+          "c": 37,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 7
+        },
+        {
+          "type": "GUARD",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 18,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 16,
+          "r": 18,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 22,
+          "r": 18,
+          "dir": "D"
+        },
+        {
+          "type": "EXIT",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        }
+      ]
+    },
+    {
+      "name": "Level 17",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "LASER",
+          "c": 40,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 5
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "GUARD",
+          "bc": 11,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 2,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 2
+        },
+        {
+          "type": "BUTTON",
+          "c": 37,
+          "r": 14,
+          "num": 2,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "LASER",
+          "c": 28,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 18,
+          "r": 19,
+          "dir": "R"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "BUTTON",
+          "c": 25,
+          "r": 20,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "BUTTON",
+          "c": 31,
+          "r": 14,
+          "num": 2,
+          "btnType": "toggle"
+        },
+        {
+          "type": "DOOR",
+          "bc": 9,
+          "br": 3,
+          "num": 2,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "DOOR",
+          "bc": 13,
+          "br": 3,
+          "num": 1,
+          "startOpen": true,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "DOOR",
+          "bc": 7,
+          "br": 6,
+          "num": 2,
+          "start": "open"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        }
+      ]
+    },
+    {
+      "name": "Level 18",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLAYER",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        },
+        {
+          "type": "LASER",
+          "c": 4,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 7,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 10,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 0
+        },
+        {
+          "type": "LASER",
+          "c": 40,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 43,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "DOOR",
+          "bc": 14,
+          "br": 2,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "EXIT",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "GUARD",
+          "bc": 11,
+          "br": 5
+        },
+        {
+          "type": "GUARD",
+          "bc": 7,
+          "br": 5
+        },
+        {
+          "type": "DOOR",
+          "bc": 13,
+          "br": 4,
+          "num": 1,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "BUTTON",
+          "c": 26,
+          "r": 9,
+          "num": 1,
+          "btnType": "single"
+        },
+        {
+          "type": "DOOR",
+          "bc": 1,
+          "br": 2,
+          "num": 2,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 2,
+          "br": 2,
+          "num": 2,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 3,
+          "br": 2,
+          "num": 2,
+          "start": "open"
+        },
+        {
+          "type": "BUTTON",
+          "c": 24,
+          "r": 9,
+          "num": 2,
+          "btnType": "toggle"
+        }
+      ]
+    },
+    {
+      "name": "Level 19",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 14,
+          "dir": "R"
+        },
+        {
+          "type": "PLAYER",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 5
+        },
+        {
+          "type": "LASER",
+          "c": 27,
+          "r": 10,
+          "dir": "R"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "LASER",
+          "c": 27,
+          "r": 13,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 27,
+          "r": 16,
+          "dir": "R"
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 7
+        }
+      ]
+    },
+    {
+      "name": "Level 20",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 7,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 10,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 13,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 16,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 19,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 22,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 25,
+          "dir": "R"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "DOOR",
+          "bc": 2,
+          "br": 5,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 2,
+          "br": 2,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 2,
+          "br": 3,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 2,
+          "br": 4,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "BUTTON",
+          "c": 25,
+          "r": 14,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        }
+      ]
+    },
+    {
+      "name": "Level 21",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 7,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 10,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 13,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 16,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 19,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 3,
+          "r": 22,
+          "dir": "R"
+        },
+        {
+          "type": "PLAYER",
+          "bc": 0,
+          "br": 1
+        }
+      ]
+    },
+    {
+      "name": "Level 22",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "LASER",
+          "c": 7,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 13,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 25,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 31,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 37,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 43,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 4,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 10,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 16,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 22,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 28,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 34,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 40,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "EXIT",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLAYER",
+          "bc": 0,
+          "br": 3
+        }
+      ]
+    },
+    {
+      "name": "Level 23",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 3
+        },
+        {
+          "type": "PLAYER",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "LASER",
+          "c": 6,
+          "r": 13,
+          "dir": "R"
+        },
+        {
+          "type": "LASER",
+          "c": 6,
+          "r": 16,
+          "dir": "R"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 7
+        },
+        {
+          "type": "DOOR",
+          "bc": 11,
+          "br": 4,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 11,
+          "br": 5,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "BUTTON",
+          "c": 41,
+          "r": 13,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "EXIT",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "DOOR",
+          "bc": 14,
+          "br": 4,
+          "num": 1,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        }
+      ]
+    },
+    {
+      "name": "Level 24",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "LASER",
+          "c": 40,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 35,
+          "r": 13,
+          "dir": "L"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLAYER",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "EXIT",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 6
+        },
+        {
+          "type": "BUTTON",
+          "c": 41,
+          "r": 11,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "DOOR",
+          "bc": 6,
+          "br": 6,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 4,
+          "br": 5,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 6,
+          "br": 3,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "DOOR",
+          "bc": 3,
+          "br": 4,
+          "num": 1,
+          "start": "open"
+        }
+      ]
+    },
+    {
+      "name": "Level 25",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "DOOR",
+          "bc": 9,
+          "br": 6,
+          "num": 1,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 1
+        },
+        {
+          "type": "BUTTON",
+          "c": 34,
+          "r": 6,
+          "num": 1,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 1
+        },
+        {
+          "type": "LASER",
+          "c": 25,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "EXIT",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "DOOR",
+          "bc": 5,
+          "br": 6,
+          "num": 2,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 1
+        },
+        {
+          "type": "LASER",
+          "c": 22,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 6,
+          "dir": "D"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 8,
+          "br": 6
+        },
+        {
+          "type": "DOOR",
+          "bc": 13,
+          "br": 1,
+          "num": 3,
+          "startOpen": false,
+          "start": "closed"
+        },
+        {
+          "type": "BUTTON",
+          "c": 4,
+          "r": 11,
+          "num": 3,
+          "btnType": "toggle"
+        },
+        {
+          "type": "BUTTON",
+          "c": 31,
+          "r": 5,
+          "num": 2,
+          "btnType": "toggle"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 4
+        }
+      ]
+    },
+    {
+      "name": "Level 26",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 3,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 11,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 7,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 3
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 14,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 13,
+          "br": 2
+        },
+        {
+          "type": "PLAYER",
+          "bc": 1,
+          "br": 7
+        },
+        {
+          "type": "EXIT",
+          "bc": 13,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 2
+        },
+        {
+          "type": "LASER",
+          "c": 17,
+          "r": 7,
+          "dir": "L"
+        },
+        {
+          "type": "LASER",
+          "c": 17,
+          "r": 10,
+          "dir": "L"
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 4
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 5
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 5,
+          "br": 5
+        },
+        {
+          "type": "GUARD",
+          "bc": 5,
+          "br": 7
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 9,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 4
+        },
+        {
+          "type": "GUARD",
+          "bc": 9,
+          "br": 3
+        },
+        {
+          "type": "LASER",
+          "c": 34,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "DOOR",
+          "bc": 11,
+          "br": 6,
+          "num": 1,
+          "start": "open"
+        },
+        {
+          "type": "BUTTON",
+          "c": 28,
+          "r": 5,
+          "num": 1,
+          "btnType": "toggle"
+        }
+      ]
+    },
+    {
+      "name": "Level 29",
+      "items": [
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 4,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 6,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 8,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 10,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 12,
+          "br": 8
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 15,
+          "br": 4
+        },
+        {
+          "type": "PLAYER",
+          "bc": 0,
+          "br": 6
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 2
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 0,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 1,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 0
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 1
+        },
+        {
+          "type": "PLATFORM",
+          "bc": 2,
+          "br": 2
+        },
+        {
+          "type": "EXIT",
+          "bc": 1,
+          "br": 1
+        },
+        {
+          "type": "DOOR",
+          "bc": 0,
+          "br": 7,
+          "num": 1,
+          "start": "closed"
+        },
+        {
+          "type": "DOOR",
+          "bc": 1,
+          "br": 2,
+          "num": 1,
+          "start": "closed"
+        },
+        {
+          "type": "BUTTON",
+          "c": 44,
+          "r": 13,
+          "num": 1,
+          "btnType": "single"
+        },
+        {
+          "type": "LASER",
+          "c": 13,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 25,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 31,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 37,
+          "r": 3,
+          "dir": "D"
+        },
+        {
+          "type": "LASER",
+          "c": 37,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 31,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 25,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 19,
+          "r": 23,
+          "dir": "U"
+        },
+        {
+          "type": "LASER",
+          "c": 13,
+          "r": 23,
+          "dir": "U"
+        }
+      ]
+    }
+  ],
+  "version": 7,
+  "grid": {
+    "baseCols": 16,
+    "baseRows": 9,
+    "sub": 3
+  }
+}

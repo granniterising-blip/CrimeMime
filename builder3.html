@@ -1,0 +1,2169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Grid Ink Platformer — Level Maker + Tester (BUILD 1 + Hand)</title>
+  <style>
+    :root{ --bg:#000; --ui:#fff; --muted:rgba(255,255,255,.65); }
+    html,body{height:100%;margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ui)}
+    .app{ width:min(98vw,1700px); margin:12px auto; display:grid; grid-template-columns:1fr 460px; gap:12px; align-items:start; }
+    canvas{ width:100%; height:auto; display:block; background:transparent; border:1px solid rgba(255,255,255,.15); border-radius:12px; touch-action:none; }
+    .side{ border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:12px; background:rgba(0,0,0,.55); backdrop-filter: blur(6px); }
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+    .row label{font-size:13px;color:var(--muted)}
+    button,select,input{
+      font:inherit; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06);
+      color:var(--ui);
+      padding:8px 10px; border-radius:10px; cursor:pointer;
+    }
+    button:active{transform:translateY(1px)}
+    input[type="number"]{width:92px}
+    input[type="text"]{width: 220px}
+    textarea{
+      width:100%; min-height:190px; resize:vertical;
+      border-radius:12px; border:1px solid rgba(255,255,255,.22);
+      padding:10px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px; background:rgba(0,0,0,.45); color:var(--ui);
+    }
+    .mini{font-size:12px;color:var(--muted);line-height:1.25;}
+    .palette{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+    .tile{ display:flex; align-items:center; gap:10px; padding:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); border-radius:12px; cursor:pointer; user-select:none; }
+    .tile:active{transform:translateY(1px)}
+    .tile.active{ outline:3px solid rgba(255,255,255,.85); outline-offset:0px; }
+    .swatch{ width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.22); flex:0 0 auto; display:grid; place-items:center; overflow:hidden; background:rgba(255,255,255,.06); }
+    .tag{font-weight:900; letter-spacing:.2px; font-size:12px;}
+    .sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.2;}
+    .hr{height:1px;background:rgba(255,255,255,.12);margin:12px 0}
+    .pill{ display:inline-flex;align-items:center;gap:6px; padding:6px 10px;border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); font-size:12px; color:var(--ui);}
+    .mode{font-weight:900;}
+    .hint{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.25; display:flex; gap:8px; flex-wrap:wrap;}
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      background:rgba(255,255,255,.10); color:#fff; padding:10px 12px; border-radius:12px;
+      font-size:12px; pointer-events:none; opacity:0; transition:opacity .15s ease;
+      max-width:min(92vw,720px);
+      text-align:center;
+      z-index:9999;
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(6px);
+    }
+    .toast.show{opacity:1}
+    .fileRow{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .fileRow input[type="file"]{ display:none; }
+    .err{
+      position:fixed; inset:0; background:rgba(0,0,0,.85);
+      display:none; align-items:center; justify-content:center; padding:20px;
+      z-index:10000;
+    }
+    .err.show{display:flex}
+    .err .box{
+      width:min(920px,95vw);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:16px;
+      background:rgba(0,0,0,.88);
+      padding:16px;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      white-space:pre-wrap;
+      max-height:85vh;
+      overflow:auto;
+      color:#fff;
+    }
+    .assetsBox{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:12px;
+      padding:10px;
+      background:rgba(0,0,0,.55);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      line-height:1.25;
+      white-space:pre-wrap;
+      color:#fff;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div>
+    <canvas id="cv" width="1600" height="900"></canvas>
+    <div class="hint">
+      <span class="pill"><span class="mode" id="modeLabel">EDIT</span></span>
+      <span class="pill"><b>Edit paint:</b> click palette + drag</span>
+      <span class="pill"><b>Ink in EDIT:</b> set dropdown (On = Shift draws ink)</span>
+      <span class="pill"><b>Box select:</b> hold <b>Shift</b> + drag rectangle (EDIT only, Ink-in-EDIT must be Off)</span>
+      <span class="pill"><b>Move (single):</b> click tile, then click destination</span>
+      <span class="pill"><b>Move (multi):</b> Shift-drag select, then drag selection OR click destination</span>
+      <span class="pill"><b>Test:</b> drag to draw ink (one continuous line). R resets.</span>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="row">
+      <label>Level</label>
+      <select id="levelSelect"></select>
+      <button id="newLevel">New</button>
+      <button id="dupLevel">Duplicate</button>
+      <button id="delLevel">Delete</button>
+      <button id="moveLevelUp" title="Move level up">↑</button>
+      <button id="moveLevelDown" title="Move level down">↓</button>
+    </div>
+
+    <div class="row">
+      <label>Name</label>
+      <input id="levelName" type="text" placeholder="Level name"/>
+      <button id="undoBtn" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+    </div>
+
+    <div class="row">
+      <button id="toggleTest">Test Level</button>
+      <button id="clearInk">Clear Ink</button>
+      <label style="margin-left:auto">Ink in EDIT</label>
+      <select id="inkEditMode">
+        <option value="off" selected>Off</option>
+        <option value="on">On</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Laser Dir</label>
+      <select id="laserDir">
+        <option value="R">→ Right</option>
+        <option value="L">← Left</option>
+        <option value="U">↑ Up</option>
+        <option value="D">↓ Down</option>
+      </select>
+
+      <label>Door #</label><input id="doorNum" type="number" min="1" max="3" value="1"/>
+      <label>Starts</label>
+      <select id="doorStart">
+        <option value="closed" selected>Closed</option>
+        <option value="open">Open</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Button #</label><input id="btnNum" type="number" min="1" max="3" value="1"/>
+      <label>Button Type</label>
+      <select id="btnType">
+        <option value="toggle" selected>Toggle (on/off)</option>
+        <option value="single">Single-use (open)</option>
+      </select>
+    </div>
+
+    <div class="mini">
+      <b>Buttons:</b> Player + ink only (guards do NOT trigger). Ink triggers instantly on contact if the ink is moving. Toggle buttons require full release before re-trigger.
+      <br/><b>Doors:</b> Grouped by #. In Toggle mode, pressing flips EACH door in that group individually (open↔closed), so mixed-start doors swap states.
+      <br/><b>Lasers:</b> One pod at the emitter. Beam uses beam1/2/3 at original size, clipped to length (no stretching). Slight transparency.
+      <br/><b>Ink:</b> One continuous line until cleared. Can be pushed horizontally and upward from below.
+      <br/><b>Delete blink:</b> Player/guard blink 0.5s before removal. Win plays exit1→2→3→4 (hold exit4 0.25s) then win screen.
+    </div>
+
+    <div class="hr"></div>
+    <div class="assetsBox" id="assetsBox">Assets…</div>
+
+    <div class="hr"></div>
+    <div class="mini"><b>Palette</b></div>
+    <div class="palette" id="palette"></div>
+
+    <div class="hr"></div>
+    <div class="mini"><b>Save / Load File</b></div>
+    <div class="fileRow">
+      <button id="downloadJson">Download .json</button>
+      <button id="loadJsonBtn">Load .json</button>
+      <input id="filePicker" type="file" accept=".json,application/json"/>
+      <span class="mini" id="loadedFileLabel"></span>
+    </div>
+
+    <div class="hr"></div>
+    <div class="row">
+      <button id="exportJson">Export JSON</button>
+      <button id="importJson">Import JSON</button>
+      <button id="copyJson">Copy JSON</button>
+    </div>
+    <textarea id="jsonBox" spellcheck="false"></textarea>
+    <div class="mini">Auto-saves to <b>localStorage</b>. Backward-compatible (unknown tiles ignored).</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="err" id="err"><div class="box" id="errBox"></div></div>
+
+<script>
+(() => {
+  const showError = (msg) => {
+    const err = document.getElementById('err');
+    const errBox = document.getElementById('errBox');
+    if(err && errBox){ errBox.textContent = msg; err.classList.add('show'); }
+    else alert(msg);
+  };
+
+  try{
+    // Canvas + grid
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+
+    const BASE_COLS=16, BASE_ROWS=9, SUB=3;
+    const COLS=BASE_COLS*SUB, ROWS=BASE_ROWS*SUB;
+    const cellW=W/BASE_COLS, cellH=H/BASE_ROWS;
+    const subW=cellW/SUB, subH=cellH/SUB;
+
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const rectsOverlap=(ax,ay,aw,ah,bx,by,bw,bh)=> ax<bx+bw && ax+aw>bx && ay<by+bh && ay+ah>by;
+    const rectsTouchOrOverlap=(ax,ay,aw,ah,bx,by,bw,bh)=> ax<=bx+bw && ax+aw>=bx && ay<=by+bh && ay+ah>=by;
+    const sign=(v)=>(v>0)-(v<0);
+    const damp=(v,k,dt)=> v*Math.exp(-k*dt);
+    function pointerToCanvas(e){
+      const r=cv.getBoundingClientRect();
+      return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) };
+    }
+    function worldToSub(x,y){ return { c:Math.floor(clamp(x/subW,0,COLS-1)), r:Math.floor(clamp(y/subH,0,ROWS-1)) }; }
+    function subToWorld(c,r){ return { x:c*subW, y:r*subH, w:subW, h:subH }; }
+    function baseToWorld(bc,br){ return { x:bc*cellW, y:br*cellH, w:cellW, h:cellH }; }
+    function pointInRect(x,y,r){ return x>=r.x && x<r.x+r.w && y>=r.y && y<r.y+r.h; }
+
+    // Toast
+    const toastEl=document.getElementById('toast');
+    let toastT=0;
+    function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); toastT=performance.now(); }
+    function updateToast(){ if(toastEl.classList.contains('show') && performance.now()-toastT>1600) toastEl.classList.remove('show'); }
+
+    // Assets (must be in same folder as this HTML)
+    const ASSET_LIST = [
+      ["bg", "background.jpg"],
+
+      ["platform", "platformtile.png"],
+      ["laserPod", "laser.png"],
+      ["beam1", "beam1.png"],
+      ["beam2", "beam2.png"],
+      ["beam3", "beam3.png"],
+      ["mime1", "mime1.png"],
+      ["mime2", "mime2.png"],
+      ["guard1", "guard1.png"],
+      ["guard2", "guard2.png"],
+      ["hand", "hand.png"],
+      ["exit1", "exit1.png"],
+      ["exit2", "exit2.png"],
+      ["exit3", "exit3.png"],
+      ["exit4", "exit4.png"],
+      ["button1", "button1.png"],
+      ["button2", "button2.png"],
+      ["button3", "button3.png"],
+      ["door1", "door1.png"],
+      ["door2", "door2.png"],
+      ["door3", "door3.png"],
+    ];
+
+    const imgs = {};
+    const assetStatus = {};
+    function loadImage(name, filename){
+      return new Promise((resolve)=>{
+        const img=new Image();
+        img.onload=()=>{ imgs[name]=img; assetStatus[name]=`OK  ./${filename}`; resolve(true); };
+        img.onerror=()=>{ imgs[name]=null; assetStatus[name]=`MISSING  ./${filename}`; resolve(false); };
+        img.src=filename;
+      });
+    }
+    async function loadAllAssets(){
+      await Promise.all(ASSET_LIST.map(([name,file])=>loadImage(name,file)));
+      updateAssetsBox();
+    }
+    const assetsBox=document.getElementById('assetsBox');
+    function updateAssetsBox(){
+      const lines=[];
+      lines.push("Assets (must be in the same folder as this HTML)\n");
+      for(const [name,file] of ASSET_LIST){
+        const key=name;
+        const label = (assetStatus[key]||`…  ./${file}`);
+        lines.push(`${String(name).padEnd(8," ")}: ${label}`);
+      }
+      lines.push("\nIf you see MISSING:");
+      lines.push(" - put the PNGs in the SAME folder as builder.html");
+      lines.push(" - names must match exactly (case-sensitive on some systems)");
+      assetsBox.textContent = lines.join("\n");
+    }
+
+    // Tile types
+    const TYPES={
+      PLAYER:{id:'PLAYER',label:'Player',color:'#2563eb',place:'base',size:'3x3'},
+      GUARD:{id:'GUARD',label:'Guard',color:'#8b5a2b',place:'base',size:'3x3'},
+      PLATFORM:{id:'PLATFORM',label:'Platform',color:'#00ff00',place:'base',size:'3x3',img:'platform'},
+      EXIT:{id:'EXIT',label:'Exit',color:'#ff00ff',place:'base',size:'3x3',img:'exit1'},
+      DOOR:{id:'DOOR',label:'Door',color:'#8b5cf6',place:'base',size:'3x3',meta:'num',imgByNum:true},
+      LASER:{id:'LASER',label:'Laser',color:'#ff0000',place:'sub',size:'1',meta:'dir'},
+      BUTTON:{id:'BUTTON',label:'Button',color:'#f59e0b',place:'sub',size:'1',meta:'num',imgByNum:true},
+    };
+    const paletteOrder=['PLAYER','GUARD','PLATFORM','EXIT','LASER','DOOR','BUTTON'];
+
+    // Storage
+    const STORAGE_KEY='ink_platformer_levelmaker_v7_assets_select';
+    function defaultPack(){
+      return {
+        version:7,
+        grid:{baseCols:BASE_COLS,baseRows:BASE_ROWS,sub:SUB},
+        levels:[{name:'Level 1',items:[
+          {type:'PLATFORM',bc:1,br:6},
+          {type:'PLATFORM',bc:10,br:3},
+          {type:'EXIT',bc:13,br:2},
+          {type:'PLAYER',bc:2,br:5},
+          {type:'GUARD',bc:11,br:2},
+          {type:'LASER',c:20,r:14,dir:'L'},
+          {type:'DOOR',bc:8,br:5,num:1,start:'closed'},
+          {type:'BUTTON',c:8*SUB,r:6*SUB,num:1,btnType:'toggle'}
+        ]}]
+      };
+    }
+
+    function normalizeItem(it){
+      if(!it || typeof it!=='object') return null;
+      if(!it.type) return null;
+      if(!TYPES[it.type]) return null;
+
+      if(it.type==='DOOR'){
+        if(it.num==null) it.num=1;
+        if(!it.start) it.start='closed';
+      }
+      if(it.type==='BUTTON'){
+        if(it.num==null) it.num=1;
+        if(!it.btnType) it.btnType='toggle';
+      }
+      if(it.type==='LASER' && !it.dir) it.dir='R';
+      return it;
+    }
+
+    function sanitizePack(p){
+      if(!p || typeof p!=='object') return null;
+      if(!Array.isArray(p.levels)) return null;
+
+      p.version = 7;
+      if(!p.grid || typeof p.grid!=='object'){
+        p.grid={baseCols:BASE_COLS,baseRows:BASE_ROWS,sub:SUB};
+      }else{
+        p.grid.baseCols=BASE_COLS;
+        p.grid.baseRows=BASE_ROWS;
+        p.grid.sub=SUB;
+      }
+      p.levels.forEach((lv,i)=>{
+        if(!lv || typeof lv!=='object') lv = p.levels[i]={name:`Level ${i+1}`,items:[]};
+        if(!lv.name) lv.name=`Level ${i+1}`;
+        if(!Array.isArray(lv.items)) lv.items=[];
+        const cleaned=[];
+        for(const raw of lv.items){
+          const it=normalizeItem(raw);
+          if(it) cleaned.push(it);
+        }
+        lv.items=cleaned;
+      });
+      return p;
+    }
+
+    let pack=(()=>{
+      try{
+        const raw=localStorage.getItem(STORAGE_KEY);
+        if(!raw) return defaultPack();
+        return sanitizePack(JSON.parse(raw))||defaultPack();
+      }catch{ return defaultPack(); }
+    })();
+    let levelIndex=0;
+    const level=()=>pack.levels[levelIndex];
+
+    const jsonBox=document.getElementById('jsonBox');
+    function syncJsonBox(){ jsonBox.value=JSON.stringify(pack,null,2); }
+    function savePack(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(pack)); syncJsonBox(); }
+
+    // Ink (single canvas + offset)
+    const inkCanvas=document.createElement('canvas');
+    inkCanvas.width=W; inkCanvas.height=H;
+    const ictx=inkCanvas.getContext('2d');
+    let inkOffsetX=0, inkOffsetY=0;
+
+    let inkImg=null, inkDirty=true;
+    const BRUSH=10, INK_ALPHA_THRESHOLD=12, SAMPLE_STEP=4;
+    const MAX_INK_LEN_SUBCELLS=16;
+    const MAX_INK_LEN_PX=MAX_INK_LEN_SUBCELLS*subW;
+    let inkLenUsedPx=0;
+    let inkHasAny=false;
+
+    function ensureInkImage(){
+      if(!inkDirty && inkImg) return;
+      inkImg=ictx.getImageData(0,0,W,H);
+      inkDirty=false;
+    }
+    function inkSolidWorld(x,y){
+      ensureInkImage();
+      const bx=Math.floor(clamp(x-inkOffsetX,0,W-1));
+      const by=Math.floor(clamp(y-inkOffsetY,0,H-1));
+      return inkImg.data[(by*W+bx)*4+3] > INK_ALPHA_THRESHOLD;
+    }
+
+    function hitsInkAtRect(x,y,w,h){
+      const left=x,right=x+w,top=y,bottom=y+h;
+      for(let px=left;px<=right;px+=SAMPLE_STEP){
+        if(inkSolidWorld(px,top) || inkSolidWorld(px,bottom)) return true;
+      }
+      for(let py=top;py<=bottom;py+=SAMPLE_STEP){
+        if(inkSolidWorld(left,py) || inkSolidWorld(right,py)) return true;
+      }
+      return false;
+    }
+
+    function hitsInkSide(ent){
+      const insetY = 8;
+      const band = 4;
+      const leftX = ent.x - 1;
+      const rightX = ent.x + ent.w + 1;
+
+      const y0 = ent.y + insetY;
+      const y1 = ent.y + ent.h - insetY;
+
+      for(let y=y0; y<=y1; y+=SAMPLE_STEP){
+        for(let x=leftX; x>=leftX-band; x-=SAMPLE_STEP){
+          if(inkSolidWorld(x,y)) return true;
+        }
+        for(let x=rightX; x<=rightX+band; x+=SAMPLE_STEP){
+          if(inkSolidWorld(x,y)) return true;
+        }
+      }
+      return false;
+    }
+
+    function isButtonCellWorld(x,y){
+      const {c,r}=worldToSub(x,y);
+      return level().items.some(it=>it.type==='BUTTON' && it.c===c && it.r===r);
+    }
+    function clearInkAll(){
+      ictx.clearRect(0,0,W,H);
+      inkOffsetX=0; inkOffsetY=0;
+      inkDirty=true;
+      inkLenUsedPx=0;
+      inkHasAny=false;
+    }
+
+    // Undo
+    const UNDO_MAX=60;
+    const undoStack=[];
+    let undoDepthGuard=0;
+    function snapshot(){
+      return {
+        pack: JSON.parse(JSON.stringify(pack)),
+        levelIndex,
+        inkData: ictx.getImageData(0,0,W,H),
+        inkOffsetX, inkOffsetY,
+        inkLenUsedPx, inkHasAny
+      };
+    }
+    function pushUndo(){
+      if(undoDepthGuard>0) return;
+      undoStack.push(snapshot());
+      if(undoStack.length>UNDO_MAX) undoStack.shift();
+    }
+    function applySnapshot(s){
+      undoDepthGuard++;
+      pack=sanitizePack(s.pack)||defaultPack();
+      levelIndex=Math.max(0,Math.min(s.levelIndex,pack.levels.length-1));
+      ictx.putImageData(s.inkData,0,0);
+      inkOffsetX=s.inkOffsetX; inkOffsetY=s.inkOffsetY;
+      inkLenUsedPx=s.inkLenUsedPx; inkHasAny=!!s.inkHasAny;
+      inkDirty=true;
+      refreshLevelSelect();
+      levelSelect.value=String(levelIndex);
+      syncLevelName();
+      deselectAll();
+      resetTestState(false);
+      savePack();
+      undoDepthGuard--;
+    }
+    function undo(){
+      const s=undoStack.pop();
+      if(!s){ toast("Nothing to undo"); return; }
+      applySnapshot(s);
+    }
+
+    // UI elements
+    const levelSelect=document.getElementById('levelSelect');
+    const levelNameInp=document.getElementById('levelName');
+    const newLevelBtn=document.getElementById('newLevel');
+    const dupLevelBtn=document.getElementById('dupLevel');
+    const delLevelBtn=document.getElementById('delLevel');
+    const moveLevelUpBtn=document.getElementById('moveLevelUp');
+    const moveLevelDownBtn=document.getElementById('moveLevelDown');
+
+    const toggleTestBtn=document.getElementById('toggleTest');
+    const clearInkBtn=document.getElementById('clearInk');
+    const undoBtn=document.getElementById('undoBtn');
+
+    const inkEditModeSel=document.getElementById('inkEditMode');
+    const laserDirSel=document.getElementById('laserDir');
+    const doorNumInp=document.getElementById('doorNum');
+    const doorStartSel=document.getElementById('doorStart');
+    const btnNumInp=document.getElementById('btnNum');
+    const btnTypeSel=document.getElementById('btnType');
+
+    const exportBtn=document.getElementById('exportJson');
+    const importBtn=document.getElementById('importJson');
+    const copyBtn=document.getElementById('copyJson');
+
+    const paletteEl=document.getElementById('palette');
+    const modeLabel=document.getElementById('modeLabel');
+
+    const downloadBtn=document.getElementById('downloadJson');
+    const loadBtn=document.getElementById('loadJsonBtn');
+    const filePicker=document.getElementById('filePicker');
+    const loadedFileLabel=document.getElementById('loadedFileLabel');
+
+    function refreshLevelSelect(){
+      levelSelect.innerHTML='';
+      pack.levels.forEach((lv,i)=>{
+        const opt=document.createElement('option');
+        opt.value=String(i);
+        opt.textContent=lv.name||`Level ${i+1}`;
+        levelSelect.appendChild(opt);
+      });
+      levelSelect.value=String(levelIndex);
+    }
+    function syncLevelName(){ levelNameInp.value = level().name || `Level ${levelIndex+1}`; }
+
+    refreshLevelSelect(); syncLevelName(); savePack();
+
+    // Mode + input + player
+    let mode='EDIT';
+    modeLabel.textContent=mode;
+
+    const keys=new Set();
+    let prevJumpDown=false, jumpQueued=false;
+
+    // IMPORTANT: let typing fields receive SPACE/arrows normally
+    function isTypingInField(e){
+      const el = e.target;
+      if(!el) return false;
+      const tag = (el.tagName || "").toLowerCase();
+      if(tag === "input" || tag === "textarea" || tag === "select") return true;
+      if(el.isContentEditable) return true;
+      return false;
+    }
+
+    // Player size (slightly smaller to prevent wall clipping)
+    const PLAYER_W=78, PLAYER_H=92;
+    const player={
+      x:0,y:0,vx:0,vy:0,
+      w:PLAYER_W, h:PLAYER_H,
+      alive:true, won:false,
+      grounded:false, groundedType:null,
+      faceDir: 1,
+      blinkUntil: 0
+    };
+
+    // Guard runtime entities
+    let guards=[];
+    let guardIdSeq=1;
+
+    const GRAV=2300, MAX_SPEED=560, JUMP_V=900;
+    const ACCEL_GROUND=3600, ACCEL_AIR=2200;
+    const STOP_DAMP_GROUND=18, STOP_DAMP_AIR=6;
+    const PUSH_MAX_PER_FRAME=22;
+    const LIFT_MAX_PER_FRAME=120;
+
+    // Guard tuning
+    const GUARD_W=78, GUARD_H=92;
+    const GUARD_SPEED=140;
+    const GUARD_PAUSE=1.0;
+    const GUARD_VIEW_DIST=900;
+    const GUARD_VIEW_THICK=10;
+    const GUARD_HOLE_AHEAD=10;
+    const GUARD_PUSH_OUT=18;
+
+    // Doors/buttons
+    let doorOpenByIndex=new Map();
+    let singleUseConsumed=new Set();
+    let buttonPressedPrev=new Map();
+
+    // Exit animation
+    let exitAnim = { active:false, t:0, frame:1 };
+    let winShown=false;
+
+    // Ink movement tracking for button edge rules
+    let inkMovedThisFrame=false;
+
+    function leftDown(){ return keys.has('a')||keys.has('A')||keys.has('ArrowLeft'); }
+    function rightDown(){ return keys.has('d')||keys.has('D')||keys.has('ArrowRight'); }
+    function jumpPressed(){
+      const down=keys.has('w')||keys.has('W')||keys.has('ArrowUp')||keys.has(' ')||keys.has('Space');
+      const just=down && !prevJumpDown;
+      prevJumpDown=down;
+      return just;
+    }
+
+    window.addEventListener('keydown',(e)=>{
+      // let text inputs behave normally (fixes "no spaces in level name")
+      if(isTypingInField(e)) return;
+
+      const k=e.key;
+      if(['a','d','w','ArrowLeft','ArrowRight','ArrowUp',' '].includes(k) || e.code==='Space') e.preventDefault();
+      keys.add(e.code==='Space'?'Space':k);
+
+      const isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform);
+      const mod=isMac?e.metaKey:e.ctrlKey;
+      if(mod && (e.key==='z'||e.key==='Z')){ e.preventDefault(); undo(); }
+
+      if(mode==='TEST' && (k==='r'||k==='R')) resetTestState(true);
+    }, {passive:false});
+    window.addEventListener('keyup',(e)=>{
+      if(isTypingInField(e)) return;
+      keys.delete(e.code==='Space'?'Space':e.key);
+    });
+
+    // Level buttons
+    undoBtn.addEventListener('click', undo);
+
+    levelSelect.addEventListener('change', ()=>{
+      pushUndo();
+      levelIndex=parseInt(levelSelect.value,10)||0;
+      deselectAll();
+      resetTestState(true);
+      refreshLevelSelect();
+      syncLevelName();
+      savePack();
+    });
+
+    let nameDebounce=null;
+    levelNameInp.addEventListener('input', ()=>{
+      // keep internal spaces; only trim the ends
+      const v=levelNameInp.value.replace(/\s+$/,'').replace(/^\s+/,'');
+      clearTimeout(nameDebounce);
+      nameDebounce=setTimeout(()=>{
+        pushUndo();
+        level().name=v||`Level ${levelIndex+1}`;
+        refreshLevelSelect();
+        savePack();
+      }, 220);
+    });
+
+    newLevelBtn.addEventListener('click', ()=>{
+      pushUndo();
+      pack.levels.push({name:`Level ${pack.levels.length+1}`,items:[]});
+      levelIndex=pack.levels.length-1;
+      refreshLevelSelect();
+      syncLevelName();
+      deselectAll();
+      resetTestState(true);
+      savePack();
+    });
+
+    dupLevelBtn.addEventListener('click', ()=>{
+      pushUndo();
+      const copy=JSON.parse(JSON.stringify(level()));
+      copy.name=(level().name||`Level ${levelIndex+1}`)+' Copy';
+      pack.levels.splice(levelIndex+1,0,copy);
+      levelIndex++;
+      refreshLevelSelect();
+      syncLevelName();
+      deselectAll();
+      resetTestState(true);
+      savePack();
+    });
+
+    delLevelBtn.addEventListener('click', ()=>{
+      if(pack.levels.length<=1) return;
+      pushUndo();
+      pack.levels.splice(levelIndex,1);
+      levelIndex=Math.max(0,levelIndex-1);
+      refreshLevelSelect();
+      syncLevelName();
+      deselectAll();
+      resetTestState(true);
+      savePack();
+    });
+
+    // Reorder levels
+    function moveLevel(delta){
+      if(pack.levels.length<=1) return;
+      const from = levelIndex;
+      const to = clamp(from + delta, 0, pack.levels.length - 1);
+      if(to === from) return;
+
+      pushUndo();
+      const [lv] = pack.levels.splice(from, 1);
+      pack.levels.splice(to, 0, lv);
+
+      levelIndex = to;
+      refreshLevelSelect();
+      syncLevelName();
+      deselectAll();
+      resetTestState(true);
+      savePack();
+    }
+    moveLevelUpBtn.addEventListener('click', ()=>moveLevel(-1));
+    moveLevelDownBtn.addEventListener('click', ()=>moveLevel(1));
+
+    clearInkBtn.addEventListener('click', ()=>{
+      pushUndo();
+      clearInkAll();
+      savePack();
+    });
+
+    toggleTestBtn.addEventListener('click', ()=>{
+      if(mode==='EDIT'){
+        mode='TEST'; modeLabel.textContent='TEST'; toggleTestBtn.textContent='Back to Editor';
+        deselectAll(); resetTestState(false);
+      }else{
+        mode='EDIT'; modeLabel.textContent='EDIT'; toggleTestBtn.textContent='Test Level';
+        resetTestState(false);
+      }
+    });
+
+    // File save/load
+    function safeFilename(name){
+      return (name||'levels').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_').slice(0,64)||'levels';
+    }
+    downloadBtn.addEventListener('click', async ()=>{
+      const data=JSON.stringify(pack,null,2);
+      const blob=new Blob([data],{type:'application/json'});
+      if(window.showSaveFilePicker){
+        try{
+          const suggested=safeFilename(level().name)+'.json';
+          const handle=await window.showSaveFilePicker({
+            suggestedName:suggested,
+            types:[{description:'JSON',accept:{'application/json':['.json']}}]
+          });
+          const w=await handle.createWritable();
+          await w.write(blob); await w.close();
+          loadedFileLabel.textContent=`Saved: ${suggested}`;
+          toast("Saved file ✓");
+          return;
+        }catch(err){}
+      }
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=safeFilename(level().name)+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+      toast("Downloaded .json ✓");
+    });
+    loadBtn.addEventListener('click', ()=>{ filePicker.value=''; filePicker.click(); });
+    filePicker.addEventListener('change', async ()=>{
+      const file=filePicker.files && filePicker.files[0];
+      if(!file) return;
+      try{
+        const text=await file.text();
+        const parsed=sanitizePack(JSON.parse(text));
+        if(!parsed){ toast("That file isn't valid level JSON."); return; }
+        pushUndo();
+        pack=parsed; levelIndex=0;
+        refreshLevelSelect(); syncLevelName();
+        deselectAll(); resetTestState(true);
+        savePack();
+        loadedFileLabel.textContent=`Loaded: ${file.name}`;
+        toast("Loaded file ✓");
+      }catch{ toast("Could not load file (bad JSON)."); }
+    });
+
+    exportBtn.addEventListener('click', ()=>{ jsonBox.value=JSON.stringify(pack,null,2); jsonBox.focus(); jsonBox.select(); toast("Exported (selected)."); });
+    copyBtn.addEventListener('click', async ()=>{
+      try{ const t=JSON.stringify(pack,null,2); await navigator.clipboard.writeText(t); jsonBox.value=t; toast("Copied JSON"); }
+      catch{ toast("Clipboard blocked — use Export then copy."); }
+    });
+    importBtn.addEventListener('click', ()=>{
+      const raw=(jsonBox.value||'').trim();
+      if(!raw){ toast("Paste JSON into the box first."); return; }
+      try{
+        const parsed=sanitizePack(JSON.parse(raw));
+        if(!parsed){ toast("Invalid JSON (missing levels)."); return; }
+        pushUndo();
+        pack=parsed; levelIndex=0;
+        refreshLevelSelect(); syncLevelName();
+        deselectAll(); resetTestState(true);
+        savePack();
+        toast("Imported ✓");
+      }catch{ toast("Import failed — invalid JSON."); }
+    });
+
+    // Palette
+    let paintType='PLATFORM';
+    function setPaintType(type){
+      paintType=type;
+      [...paletteEl.querySelectorAll('.tile')].forEach(el=> el.classList.toggle('active', el.dataset.type===type));
+    }
+    function makePaletteTile(typeId){
+      const t=TYPES[typeId];
+      const el=document.createElement('div');
+      el.className='tile'; el.dataset.type=typeId;
+      const sw=document.createElement('div'); sw.className='swatch';
+      if(typeId==='PLATFORM' && imgs.platform && imgs.platform.complete){
+        const im=document.createElement('img');
+        im.src=imgs.platform.src; im.style.width="100%"; im.style.height="100%"; im.style.objectFit="cover";
+        sw.appendChild(im);
+      }else{
+        sw.style.background=t.color;
+      }
+      const txt=document.createElement('div');
+      const meta = typeId==='LASER' ? 'dir' : (typeId==='DOOR'||typeId==='BUTTON') ? '#' : '';
+      txt.innerHTML=`<div class="tag">${t.img?`(img)`:(t.color)} — ${t.label}</div><div class="sub">${t.size}${meta?` (${meta})`:''}</div>`;
+      el.appendChild(sw); el.appendChild(txt);
+      el.addEventListener('click', ()=>setPaintType(typeId));
+      return el;
+    }
+    function rebuildPalette(){
+      paletteEl.innerHTML='';
+      paletteOrder.forEach(id=>paletteEl.appendChild(makePaletteTile(id)));
+      setPaintType(paintType);
+    }
+
+    // Items editing (single-select + multi-select)
+    let selectedItemIndex=-1;
+    const multiSel=new Set();
+    let pendingMoveClick=false;
+
+    function deselectAll(){
+      selectedItemIndex=-1;
+      multiSel.clear();
+      pendingMoveClick=false;
+    }
+
+    function hitTestItem(x,y){
+      const items=level().items;
+      for(let i=items.length-1;i>=0;i--){
+        const it=items[i];
+        const place=TYPES[it.type]?.place;
+        if(!place) continue;
+        const r=(place==='base')?baseToWorld(it.bc,it.br):subToWorld(it.c,it.r);
+        if(pointInRect(x,y,r)) return i;
+      }
+      return -1;
+    }
+
+    function enforceUnique(type){
+      if(type==='PLAYER'||type==='EXIT'){
+        const idx=level().items.findIndex(it=>it.type===type);
+        if(idx>=0) level().items.splice(idx,1);
+      }
+    }
+
+    function placeOrUpdateAt(typeId,x,y){
+      const t=TYPES[typeId];
+      const lv=level();
+
+      if(t.place==='base'){
+        const bc=Math.floor(clamp(x/cellW,0,BASE_COLS-1));
+        const br=Math.floor(clamp(y/cellH,0,BASE_ROWS-1));
+
+        const same=lv.items.findIndex(it=>it.type===typeId && it.bc===bc && it.br===br);
+        if(same>=0){
+          if(typeId==='DOOR'){
+            lv.items[same].num=clamp(parseInt(doorNumInp.value||'1',10),1,3);
+            lv.items[same].start=doorStartSel.value;
+          }
+          return false;
+        }
+
+        enforceUnique(typeId);
+        const obj={type:typeId,bc,br};
+        if(typeId==='DOOR'){
+          obj.num=clamp(parseInt(doorNumInp.value||'1',10),1,3);
+          obj.start=doorStartSel.value;
+        }
+        lv.items.push(obj);
+        return true;
+      }else{
+        const {c,r}=worldToSub(x,y);
+
+        const same=lv.items.findIndex(it=>it.type===typeId && it.c===c && it.r===r);
+        if(same>=0){
+          if(typeId==='LASER') lv.items[same].dir=laserDirSel.value;
+          if(typeId==='BUTTON'){
+            lv.items[same].num=clamp(parseInt(btnNumInp.value||'1',10),1,3);
+            lv.items[same].btnType=btnTypeSel.value;
+          }
+          return false;
+        }
+
+        const atCell=lv.items.findIndex(it=>(it.type==='LASER'||it.type==='BUTTON') && it.c===c && it.r===r);
+        if(atCell>=0) lv.items.splice(atCell,1);
+
+        const obj={type:typeId, c, r};
+        if(typeId==='LASER') obj.dir=laserDirSel.value;
+        if(typeId==='BUTTON'){
+          obj.num=clamp(parseInt(btnNumInp.value||'1',10),1,3);
+          obj.btnType=btnTypeSel.value;
+        }
+        lv.items.push(obj);
+        return true;
+      }
+    }
+
+    function moveItemTo(idx,x,y){
+      const it=level().items[idx];
+      const t=TYPES[it.type];
+      if(!t) return;
+      if(t.place==='base'){
+        it.bc=Math.floor(clamp(x/cellW,0,BASE_COLS-1));
+        it.br=Math.floor(clamp(y/cellH,0,BASE_ROWS-1));
+      }else{
+        const p=worldToSub(x,y);
+        it.c=p.c; it.r=p.r;
+      }
+    }
+
+    function moveManyTo(x,y){
+      if(multiSel.size===0) return;
+      const items=level().items;
+
+      let minX=Infinity, minY=Infinity;
+      for(const idx of multiSel){
+        const it=items[idx];
+        const r=(TYPES[it.type].place==='base')?baseToWorld(it.bc,it.br):subToWorld(it.c,it.r);
+        minX=Math.min(minX,r.x);
+        minY=Math.min(minY,r.y);
+      }
+      const dx = x - minX;
+      const dy = y - minY;
+
+      for(const idx of multiSel){
+        const it=items[idx];
+        const place=TYPES[it.type].place;
+        if(place==='base'){
+          const r=baseToWorld(it.bc,it.br);
+          const nx=r.x+dx, ny=r.y+dy;
+          it.bc=Math.floor(clamp(nx/cellW,0,BASE_COLS-1));
+          it.br=Math.floor(clamp(ny/cellH,0,BASE_ROWS-1));
+        }else{
+          const r=subToWorld(it.c,it.r);
+          const nx=r.x+dx, ny=r.y+dy;
+          const p=worldToSub(nx,ny);
+          it.c=p.c; it.r=p.r;
+        }
+      }
+    }
+
+    // delete selected
+    window.addEventListener('keydown',(e)=>{
+      if(mode!=='EDIT') return;
+      if(isTypingInField(e)) return;
+
+      if(e.key==='Escape') deselectAll();
+      if(e.key==='Delete'||e.key==='Backspace'){
+        e.preventDefault();
+        if(multiSel.size>0){
+          pushUndo();
+          const arr=[...multiSel].sort((a,b)=>b-a);
+          for(const idx of arr) level().items.splice(idx,1);
+          deselectAll();
+          savePack();
+        }else if(selectedItemIndex>=0){
+          pushUndo();
+          level().items.splice(selectedItemIndex,1);
+          selectedItemIndex=-1;
+          savePack();
+        }
+      }
+    }, {passive:false});
+
+    // drag paint across
+    let lastPaintKey=null;
+    const paintSeen=new Set();
+    function paintKey(typeId,x,y){
+      const t=TYPES[typeId];
+      if(t.place==='base'){
+        const bc=Math.floor(clamp(x/cellW,0,BASE_COLS-1));
+        const br=Math.floor(clamp(y/cellH,0,BASE_ROWS-1));
+        return `${typeId}:b:${bc},${br}`;
+      }else{
+        const {c,r}=worldToSub(x,y);
+        return `${typeId}:s:${c},${r}`;
+      }
+    }
+    function clearPaintSeen(){ paintSeen.clear(); lastPaintKey=null; }
+
+    // Ink drawing (LOOK ONLY: dotted white line)
+    let drawing=false;
+    let lastInkP=null;
+
+    function beginInk(){
+      ictx.save();
+      ictx.lineCap='round'; ictx.lineJoin='round';
+      ictx.strokeStyle='#fff'; ictx.fillStyle='#fff';
+      ictx.lineWidth=BRUSH;
+      ictx.setLineDash([2, 14]);
+      ictx.lineDashOffset = 0;
+    }
+    function endInk(){ ictx.restore(); }
+
+    function inkStrokeTo(worldP){
+      if(inkLenUsedPx>=MAX_INK_LEN_PX) return;
+      if(isButtonCellWorld(worldP.x,worldP.y)){ lastInkP=null; return; }
+
+      const p={ x:worldP.x-inkOffsetX, y:worldP.y-inkOffsetY };
+
+      if(!lastInkP){
+        lastInkP=p;
+        ictx.beginPath(); ictx.arc(p.x,p.y,BRUSH/2,0,Math.PI*2); ictx.fill();
+        inkDirty=true; inkHasAny=true;
+        return;
+      }
+
+      const dx=p.x-lastInkP.x, dy=p.y-lastInkP.y;
+      const seg=Math.hypot(dx,dy);
+      if(seg<=0.001) return;
+
+      const remaining=MAX_INK_LEN_PX-inkLenUsedPx;
+      const t=(seg<=remaining)?1:(remaining/seg);
+      const q={ x:lastInkP.x+dx*t, y:lastInkP.y+dy*t };
+
+      const mid={ x:(lastInkP.x+q.x)/2, y:(lastInkP.y+q.y)/2 };
+      ictx.beginPath();
+      ictx.moveTo(lastInkP.x,lastInkP.y);
+      ictx.quadraticCurveTo(lastInkP.x,lastInkP.y,mid.x,mid.y);
+      ictx.stroke();
+
+      inkLenUsedPx += Math.hypot(q.x-lastInkP.x,q.y-lastInkP.y);
+      inkLenUsedPx = Math.min(inkLenUsedPx, MAX_INK_LEN_PX);
+      lastInkP=q;
+      inkDirty=true; inkHasAny=true;
+    }
+
+    // Selection rectangle (Shift-drag)
+    let boxSelecting=false;
+    let boxStart=null;
+    let boxRect=null;
+
+    function selectionEnabledInEdit(e){
+      return mode==='EDIT' && (inkEditModeSel.value==='off') && e.shiftKey;
+    }
+    function inkEnabledNow(e){
+      if(mode==='TEST') return true;
+      return inkEditModeSel.value==='on' && e.shiftKey;
+    }
+
+    // Pointer interactions
+    let mouseDown=false;
+    let movingSelection=false;
+    let painting=false;
+    let movingBegan=false;
+    let dragMulti=false;
+
+    // Cursor tracking for the hand (always)
+    let cursorW = { x: W/2, y: H/2 };
+    cv.addEventListener('pointermove', (e)=>{ cursorW = pointerToCanvas(e); }, {passive:true});
+
+    cv.addEventListener('pointerdown',(e)=>{
+      cv.setPointerCapture(e.pointerId);
+      const p=pointerToCanvas(e);
+
+      if(selectionEnabledInEdit(e)){
+        mouseDown=true;
+        boxSelecting=true;
+        boxStart=p;
+        boxRect={x:p.x,y:p.y,w:0,h:0};
+        return;
+      }
+
+      if(inkEnabledNow(e)){
+        if(inkHasAny){ toast("One line only — clear ink to draw again"); return; }
+        pushUndo();
+        mouseDown=true; drawing=true;
+        beginInk(); lastInkP=null;
+        inkStrokeTo(p);
+        return;
+      }
+
+      mouseDown=true;
+
+      if(mode==='EDIT'){
+        const hit=hitTestItem(p.x,p.y);
+
+        if(multiSel.size>0 && hit<0){
+          pushUndo();
+          moveManyTo(p.x,p.y);
+          savePack();
+          return;
+        }
+
+        if(hit>=0){
+          if(multiSel.size>0 && multiSel.has(hit)){
+            movingSelection=true; movingBegan=false; dragMulti=true;
+            return;
+          }
+
+          selectedItemIndex=hit;
+          multiSel.clear();
+          pendingMoveClick=true;
+          movingSelection=false;
+          painting=false;
+          return;
+        }
+
+        if(selectedItemIndex>=0 && pendingMoveClick){
+          pushUndo();
+          moveItemTo(selectedItemIndex,p.x,p.y);
+          pendingMoveClick=false;
+          savePack();
+          return;
+        }
+
+        deselectAll();
+        painting=true;
+        clearPaintSeen();
+        const key=paintKey(paintType,p.x,p.y);
+        if(!paintSeen.has(key)){
+          pushUndo();
+          paintSeen.add(key); lastPaintKey=key;
+          placeOrUpdateAt(paintType,p.x,p.y);
+          savePack();
+        }
+      }
+    });
+
+    cv.addEventListener('pointermove',(e)=>{
+      if(!mouseDown) return;
+      const p=pointerToCanvas(e);
+
+      if(boxSelecting){
+        const x0=boxStart.x, y0=boxStart.y;
+        const x1=p.x, y1=p.y;
+        boxRect={
+          x:Math.min(x0,x1),
+          y:Math.min(y0,y1),
+          w:Math.abs(x1-x0),
+          h:Math.abs(y1-y0)
+        };
+        return;
+      }
+
+      if(inkEnabledNow(e)){
+        if(!drawing) return;
+        if(!lastInkP) inkStrokeTo(p);
+        else{
+          const bp={ x:p.x-inkOffsetX, y:p.y-inkOffsetY };
+          const dx=bp.x-lastInkP.x, dy=bp.y-lastInkP.y;
+          if(dx*dx+dy*dy>2.2*2.2) inkStrokeTo(p);
+        }
+        return;
+      }else if(drawing){
+        drawing=false; endInk(); lastInkP=null;
+      }
+
+      if(mode==='EDIT'){
+        if(movingSelection){
+          if(!movingBegan){ pushUndo(); movingBegan=true; }
+          if(dragMulti && multiSel.size>0){
+            moveManyTo(p.x,p.y);
+          }else if(selectedItemIndex>=0){
+            moveItemTo(selectedItemIndex,p.x,p.y);
+          }
+          savePack();
+        }else if(painting){
+          const key=paintKey(paintType,p.x,p.y);
+          if(key!==lastPaintKey && !paintSeen.has(key)){
+            if(paintSeen.size===1) pushUndo();
+            paintSeen.add(key); lastPaintKey=key;
+            placeOrUpdateAt(paintType,p.x,p.y);
+            savePack();
+          }
+        }
+      }
+    });
+
+    function endPointer(){
+      if(!mouseDown) return;
+      mouseDown=false;
+
+      if(boxSelecting){
+        boxSelecting=false;
+
+        multiSel.clear();
+        selectedItemIndex=-1;
+        pendingMoveClick=false;
+
+        const items=level().items;
+        for(let i=0;i<items.length;i++){
+          const it=items[i];
+          const t=TYPES[it.type];
+          const r=(t.place==='base')?baseToWorld(it.bc,it.br):subToWorld(it.c,it.r);
+          if(rectsOverlap(boxRect.x,boxRect.y,boxRect.w,boxRect.h, r.x,r.y,r.w,r.h)){
+            multiSel.add(i);
+          }
+        }
+        boxRect=null; boxStart=null;
+        return;
+      }
+
+      if(drawing){ drawing=false; endInk(); lastInkP=null; }
+
+      movingSelection=false; painting=false; movingBegan=false; dragMulti=false;
+      clearPaintSeen();
+    }
+    cv.addEventListener('pointerup',endPointer);
+    cv.addEventListener('pointercancel',endPointer);
+
+    // -------- TEST HELPERS --------
+    function getPlatformRects(){
+      const out=[];
+      for(const it of level().items){ if(it.type==='PLATFORM') out.push(baseToWorld(it.bc,it.br)); }
+      return out;
+    }
+    function getDoorRectsClosed(){
+      const out=[];
+      const items=level().items;
+      for(let i=0;i<items.length;i++){
+        const it=items[i];
+        if(it.type!=='DOOR') continue;
+        const isOpen = !!doorOpenByIndex.get(i);
+        if(!isOpen) out.push(baseToWorld(it.bc,it.br));
+      }
+      return out;
+    }
+    function getSolidsRects(){
+      return [...getPlatformRects(), ...getDoorRectsClosed()];
+    }
+
+    function getPlayerStart(){
+      const it=level().items.find(x=>x.type==='PLAYER');
+      if(it){
+        const r=baseToWorld(it.bc,it.br);
+        const startX=r.x+(r.w-player.w)/2;
+        return {x:startX,y:r.y-player.h};
+      }
+      return {x:0,y:0};
+    }
+    function getExitItem(){
+      return level().items.find(x=>x.type==='EXIT')||null;
+    }
+
+    function resetDoorsFromLevel(){
+      doorOpenByIndex=new Map();
+      const items=level().items;
+      for(let i=0;i<items.length;i++){
+        const it=items[i];
+        if(it.type!=='DOOR') continue;
+        doorOpenByIndex.set(i, it.start==='open');
+      }
+    }
+
+    function resetTestState(clearInkToo){
+      if(clearInkToo) clearInkAll();
+      resetDoorsFromLevel();
+      singleUseConsumed=new Set();
+      buttonPressedPrev=new Map();
+
+      const st=getPlayerStart();
+      player.x=st.x; player.y=st.y;
+      player.vx=0; player.vy=0;
+      player.alive=true; player.won=false;
+      player.grounded=false; player.groundedType=null;
+      player.faceDir=1;
+      player.blinkUntil=0;
+      jumpQueued=false; prevJumpDown=false;
+
+      exitAnim={active:false,t:0,frame:1};
+      winShown=false;
+
+      guards=[];
+      guardIdSeq=1;
+      for(const it of level().items){
+        if(it.type!=='GUARD') continue;
+        const base=baseToWorld(it.bc,it.br);
+        const gx=base.x+(base.w-GUARD_W)/2;
+        const gy=base.y+(base.h-GUARD_H)/2;
+        guards.push({
+          id: guardIdSeq++,
+          x: gx, y: gy,
+          w: GUARD_W, h: GUARD_H,
+          vx: 0, vy: 0,
+          dir: 1,
+          pause: 0,
+          alive: true,
+          grounded:false,
+          blinkUntil: 0
+        });
+      }
+    }
+
+    // -------- LASERS --------
+    function castLaser(it, solids){
+      const w=subToWorld(it.c,it.r);
+      const sx=w.x+w.w/2, sy=w.y+w.h/2;
+
+      let dx=0,dy=0;
+      if(it.dir==='R') dx=1;
+      if(it.dir==='L') dx=-1;
+      if(it.dir==='U') dy=-1;
+      if(it.dir==='D') dy=1;
+
+      const step=2;
+      let x=sx, y=sy;
+      let px=x, py=y;
+
+      const maxSteps=7000;
+      for(let i=0;i<maxSteps;i++){
+        px=x; py=y;
+        x+=dx*step; y+=dy*step;
+
+        if(x<0||x>=W||y<0||y>=H) return {sx,sy,ex:px,ey:py, hit:false};
+
+        if(inkSolidWorld(x,y)) return {sx,sy,ex:px,ey:py, hit:false};
+
+        for(const r of solids){
+          if(pointInRect(x,y,r)) return {sx,sy,ex:px,ey:py, hit:false};
+        }
+
+        for(const em of level().items){
+          if(em.type!=='LASER') continue;
+          if(em===it) continue;
+          const rr=subToWorld(em.c, em.r);
+          if(pointInRect(x,y,rr)) return {sx,sy,ex:px,ey:py, hit:false};
+        }
+
+        if(pointInRect(x,y,{x:player.x,y:player.y,w:player.w,h:player.h})) return {sx,sy,ex:x,ey:y, hit:true};
+
+        for(const g of guards){
+          if(!g.alive) continue;
+          if(pointInRect(x,y,{x:g.x,y:g.y,w:g.w,h:g.h})) return {sx,sy,ex:x,ey:y, hitGuardId:g.id};
+        }
+      }
+      return {sx,sy,ex:x,ey:y, hit:false};
+    }
+
+    // -------- Buttons / Doors --------
+    function applyButtonPress(btnItem, btnIndex){
+      const num=btnItem.num||1;
+      const btnType=(btnItem.btnType||'toggle');
+
+      if(btnType==='single'){
+        if(singleUseConsumed.has(num)) return;
+        const items=level().items;
+        for(let i=0;i<items.length;i++){
+          const it=items[i];
+          if(it.type==='DOOR' && (it.num||1)===num){
+            doorOpenByIndex.set(i,true);
+          }
+        }
+        singleUseConsumed.add(num);
+        return;
+      }
+
+      const items=level().items;
+      for(let i=0;i<items.length;i++){
+        const it=items[i];
+        if(it.type==='DOOR' && (it.num||1)===num){
+          doorOpenByIndex.set(i, !doorOpenByIndex.get(i));
+        }
+      }
+    }
+
+    function checkButtons(){
+      const items=level().items;
+      for(let i=0;i<items.length;i++){
+        const it=items[i];
+        if(it.type!=='BUTTON') continue;
+
+        const r=subToWorld(it.c,it.r);
+
+        const playerTouch=rectsOverlap(player.x,player.y,player.w,player.h, r.x,r.y,r.w,r.h);
+        const inkTouch=inkSolidWorld(r.x+r.w/2, r.y+r.h/2);
+        const pressedNow = playerTouch || (inkTouch && inkMovedThisFrame);
+
+        const prev = !!buttonPressedPrev.get(i);
+
+        if(pressedNow && !prev){
+          applyButtonPress(it, i);
+          buttonPressedPrev.set(i,true);
+        }
+        if(!pressedNow && prev){
+          buttonPressedPrev.set(i,false);
+        }
+      }
+    }
+
+    // -------- Guard AI --------
+    function guardSeesPlayer(g, solids){
+      const gx=g.x+g.w/2, gy=g.y+g.h/2;
+      const dir=g.dir;
+      const step=6;
+      let x=gx, y=gy;
+
+      for(let i=0;i<Math.floor(GUARD_VIEW_DIST/step);i++){
+        x += dir*step;
+
+        if(inkSolidWorld(x,y)) return false;
+        for(const r of solids){ if(pointInRect(x,y,r)) return false; }
+
+        const px=player.x+player.w/2, py=player.y+player.h/2;
+        if(dir>0 && px < gx) continue;
+        if(dir<0 && px > gx) continue;
+
+        const near = Math.abs(py - y) <= (g.h/2 + GUARD_VIEW_THICK);
+        const ahead = Math.abs(px - x) <= (player.w/2 + step);
+        if(near && ahead){
+          if(pointInRect(px,py,{x:x-10,y:y-(g.h/2+GUARD_VIEW_THICK),w:20,h:g.h+GUARD_VIEW_THICK*2})){
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function guardFrontPoint(g){
+      return { x: (g.dir>0 ? (g.x+g.w) : g.x), y: g.y + g.h*0.7 };
+    }
+
+    function pointHitsAnyLaserBeam(x,y, solids){
+      for(const it of level().items){
+        if(it.type!=='LASER') continue;
+        const ray=castLaser(it, solids);
+        const ax=ray.sx, ay=ray.sy, bx=ray.ex, by=ray.ey;
+        const vx=bx-ax, vy=by-ay;
+        const wx=x-ax, wy=y-ay;
+        const c1=wx*vx + wy*vy;
+        const c2=vx*vx + vy*vy;
+        let t=(c2>0)?(c1/c2):0;
+        t=clamp(t,0,1);
+        const px=ax+vx*t, py=ay+vy*t;
+        const d=Math.hypot(x-px,y-py);
+        if(d<6) return true;
+      }
+      return false;
+    }
+
+    function pointHitsSolid(x,y,solids){
+      for(const r of solids) if(pointInRect(x,y,r)) return true;
+      return false;
+    }
+    function pointHitsAnyFloor(x,y,solids){
+      return pointHitsSolid(x,y,solids) || inkSolidWorld(x,y);
+    }
+
+    function guardStep(g, dt, solids){
+      if(!g.alive) return;
+
+      g.vy += GRAV*dt;
+      const prevX=g.x, prevY=g.y;
+
+      g.grounded=false;
+
+      if(g.pause>0){
+        g.pause-=dt;
+        g.vx=0;
+      }else{
+        g.vx=g.dir*GUARD_SPEED;
+      }
+
+      if(g.pause<=0){
+        const footY = g.y + g.h + 2;
+        const frontX = (g.dir>0) ? (g.x + g.w + GUARD_HOLE_AHEAD) : (g.x - GUARD_HOLE_AHEAD);
+        const underNow = pointHitsAnyFloor(g.x + g.w/2, footY, solids);
+        if(underNow){
+          const underFront = pointHitsAnyFloor(frontX, footY, solids);
+          if(!underFront){
+            g.vx=0;
+            g.dir*=-1;
+            g.pause=GUARD_PAUSE;
+          }
+        }
+      }
+
+      g.x += g.vx*dt;
+
+      for(const p of solids){
+        if(rectsOverlap(g.x,g.y,g.w,g.h, p.x,p.y,p.w,p.h)){
+          if(g.vx>0) g.x=p.x-g.w;
+          else if(g.vx<0) g.x=p.x+p.w;
+          g.vx=0;
+          g.dir*=-1;
+          g.pause=GUARD_PAUSE;
+        }
+      }
+
+      for(const it of level().items){
+        if(it.type!=='LASER') continue;
+        const r=subToWorld(it.c,it.r);
+        if(rectsOverlap(g.x,g.y,g.w,g.h, r.x,r.y,r.w,r.h)){
+          if(g.vx>0) g.x=r.x-g.w;
+          else if(g.vx<0) g.x=r.x+r.w;
+          g.vx=0;
+          g.dir*=-1;
+          g.pause=GUARD_PAUSE;
+        }
+      }
+
+      if(hitsInkAtRect(g.x,g.y,g.w,g.h)){
+        g.x=prevX;
+        g.vx=0;
+        g.dir*=-1;
+        g.pause=GUARD_PAUSE;
+      }
+
+      if(g.pause<=0){
+        const fp=guardFrontPoint(g);
+        if(pointHitsAnyLaserBeam(fp.x, fp.y, solids)){
+          g.x=prevX;
+          g.vx=0;
+          g.dir*=-1;
+          g.pause=GUARD_PAUSE;
+        }
+      }
+
+      g.y += g.vy*dt;
+
+      for(const p of solids){
+        const prevBottom=prevY+g.h;
+        const newBottom=g.y+g.h;
+        const overlapsX=(g.x+g.w>p.x)&&(g.x<p.x+p.w);
+
+        if(g.vy>=0 && overlapsX && prevBottom<=p.y && newBottom>=p.y){
+          g.y=p.y-g.h; g.vy=0;
+          g.grounded=true;
+        }
+
+        const prevTop=prevY, newTop=g.y, pBottom=p.y+p.h;
+        if(g.vy<0 && overlapsX && prevTop>=pBottom && newTop<=pBottom){
+          g.y=pBottom; g.vy=0;
+        }
+      }
+
+      if(hitsInkAtRect(g.x,g.y,g.w,g.h)){
+        g.y=prevY; g.vy=0;
+        g.grounded=true;
+      }
+
+      if(g.y > H + 160){
+        g.alive=false;
+      }
+    }
+
+    function pushInkBy(dx,dy){
+      if(dx===0 && dy===0) return;
+      inkOffsetX += dx;
+      inkOffsetY += dy;
+      inkDirty=true;
+
+      for(const g of guards){
+        if(!g.alive) continue;
+        if(hitsInkAtRect(g.x,g.y,g.w,g.h)){
+          g.x += dx;
+          g.y += dy;
+          let guard=0;
+          while(guard++<10 && hitsInkAtRect(g.x,g.y,g.w,g.h)){
+            g.x += sign(dx)*GUARD_PUSH_OUT;
+            g.y += sign(dy)*GUARD_PUSH_OUT;
+          }
+        }
+      }
+    }
+
+    function resolveInkPenetrationEntity(ent, prevX, prevY){
+      if(!hitsInkAtRect(ent.x,ent.y,ent.w,ent.h)) return;
+      for(let i=0;i<22;i++){
+        if(!hitsInkAtRect(ent.x,ent.y,ent.w,ent.h)) return;
+        ent.y-=1;
+      }
+      ent.x=prevX; ent.y=prevY;
+      ent.vx=0; ent.vy=0;
+    }
+
+    function lasersAffectEntities(solids){
+      for(const it of level().items){
+        if(it.type!=='LASER') continue;
+        const ray=castLaser(it, solids);
+
+        if(ray.hit && player.alive && player.blinkUntil===0){
+          player.blinkUntil = performance.now() + 500;
+        }
+
+        if(ray.hitGuardId){
+          const g=guards.find(gg=>gg.id===ray.hitGuardId);
+          if(g && g.alive && g.blinkUntil===0){
+            g.blinkUntil = performance.now() + 500;
+          }
+        }
+      }
+    }
+
+    // -------- PHYSICS (player) --------
+    function updateTestPhysics(dt){
+      ensureInkImage();
+      if(mode!=='TEST') return;
+
+      const now=performance.now();
+      if(player.blinkUntil && now>=player.blinkUntil){
+        player.blinkUntil=0;
+        player.alive=false;
+      }
+      for(const g of guards){
+        if(g.blinkUntil && now>=g.blinkUntil){
+          g.blinkUntil=0;
+          g.alive=false;
+        }
+      }
+
+      if(exitAnim.active){
+        exitAnim.t += dt;
+        if(exitAnim.frame<4 && exitAnim.t>=0.08){
+          exitAnim.t=0;
+          exitAnim.frame++;
+        }
+        if(exitAnim.frame===4 && exitAnim.t>=0.25){
+          winShown=true;
+          player.won=true;
+          exitAnim.active=false;
+        }
+        return;
+      }
+
+      if(!player.alive || player.won) return;
+
+      const solids=getSolidsRects();
+
+      const input=(rightDown()?1:0)-(leftDown()?1:0);
+      const targetVx=input*MAX_SPEED;
+      const accel=(player.grounded?ACCEL_GROUND:ACCEL_AIR);
+      const dv=targetVx-player.vx;
+      const maxDelta=accel*dt;
+      player.vx += clamp(dv,-maxDelta,maxDelta);
+
+      if(input===0){
+        player.vx=damp(player.vx, player.grounded?STOP_DAMP_GROUND:STOP_DAMP_AIR, dt);
+        if(Math.abs(player.vx)<0.5) player.vx=0;
+      }
+
+      if(player.vx>8) player.faceDir=1;
+      else if(player.vx<-8) player.faceDir=-1;
+
+      if(jumpPressed()) jumpQueued=true;
+
+      player.vy += GRAV*dt;
+
+      const prevX=player.x, prevY=player.y;
+      player.grounded=false; player.groundedType=null;
+
+      inkMovedThisFrame=false;
+
+      const desiredDX=player.vx*dt;
+      player.x=clamp(player.x+desiredDX,-200,W+200);
+
+      for(const p of solids){
+        if(rectsOverlap(player.x,player.y,player.w,player.h, p.x,p.y,p.w,p.h)){
+          if(player.vx>0) player.x=p.x-player.w;
+          else if(player.vx<0) player.x=p.x+p.w;
+          player.vx=0;
+        }
+      }
+
+      if(player.vx!==0 && hitsInkSide(player)){
+        const pushDX = clamp(desiredDX, -PUSH_MAX_PER_FRAME, PUSH_MAX_PER_FRAME);
+        if(Math.abs(pushDX) > 0.001){
+          const oldOX = inkOffsetX;
+
+          pushInkBy(pushDX, 0);
+          inkMovedThisFrame = true;
+
+          let k=0;
+          while(k++<6 && hitsInkSide(player)){
+            pushInkBy(sign(pushDX)*2, 0);
+            inkMovedThisFrame = true;
+          }
+
+          if(hitsInkSide(player)){
+            inkOffsetX = oldOX; inkDirty = true;
+            player.x = prevX;
+            player.vx = 0;
+          }
+        }else{
+          player.x = prevX;
+          player.vx = 0;
+        }
+      }
+
+      const desiredDY=player.vy*dt;
+      player.y += desiredDY;
+
+      for(const p of solids){
+        const prevBottom=prevY+player.h;
+        const newBottom=player.y+player.h;
+        const overlapsX=(player.x+player.w>p.x)&&(player.x<p.x+p.w);
+
+        if(player.vy>=0 && overlapsX && prevBottom<=p.y && newBottom>=p.y){
+          player.y=p.y-player.h; player.vy=0;
+          player.grounded=true; player.groundedType='platform';
+        }
+
+        const prevTop=prevY, newTop=player.y, pBottom=p.y+p.h;
+        if(player.vy<0 && overlapsX && prevTop>=pBottom && newTop<=pBottom){
+          player.y=pBottom; player.vy=0;
+        }
+      }
+
+      if(hitsInkAtRect(player.x,player.y,player.w,player.h)){
+        if(player.vy < 0){
+          const pushDY = clamp(desiredDY, -LIFT_MAX_PER_FRAME, 0);
+          if(pushDY < 0){
+            const oldY=inkOffsetY;
+            pushInkBy(0, pushDY);
+            inkMovedThisFrame=true;
+
+            let k=0;
+            while(k++<18 && hitsInkAtRect(player.x,player.y,player.w,player.h)){
+              pushInkBy(0,-1);
+              inkMovedThisFrame=true;
+            }
+
+            if(hitsInkAtRect(player.x,player.y,player.w,player.h)){
+              inkOffsetY=oldY; inkDirty=true;
+              player.y=prevY; player.vy=0;
+            }
+          }else{
+            player.y=prevY; player.vy=0;
+          }
+        }else{
+          player.y=prevY;
+          if(player.vy>0){
+            player.vy=0;
+            player.grounded=true; player.groundedType='ink';
+          }else{
+            player.vy=0;
+          }
+        }
+      }
+
+      resolveInkPenetrationEntity(player, prevX, prevY);
+
+      for(const g of guards){
+        if(!g.alive || g.blinkUntil) continue;
+        const prevBottom=prevY+player.h;
+        const newBottom=player.y+player.h;
+        const gTop=g.y;
+        const overlapX = (player.x+player.w>g.x) && (player.x<g.x+g.w);
+        if(player.vy>=0 && overlapX && prevBottom<=gTop && newBottom>=gTop){
+          g.blinkUntil = performance.now()+500;
+          player.y=gTop-player.h;
+          player.vy=-JUMP_V*0.35;
+          player.grounded=false; player.groundedType=null;
+        }
+      }
+
+      if(jumpQueued && player.grounded){
+        const jumpedFromInk = (player.groundedType === 'ink');
+
+        player.vy = -JUMP_V;
+        player.grounded = false;
+        player.groundedType = null;
+        jumpQueued = false;
+
+        if(jumpedFromInk){
+          clearInkAll();
+        }
+      }
+
+      if(player.y > H + 140){
+        if(player.blinkUntil===0) player.blinkUntil=performance.now()+500;
+      }
+
+      checkButtons();
+
+      const solidsNow=getSolidsRects();
+      for(const g of guards) guardStep(g, dt, solidsNow);
+
+      lasersAffectEntities(solidsNow);
+
+      for(const g of guards){
+        if(!g.alive || g.blinkUntil) continue;
+        if(guardSeesPlayer(g, solidsNow)){
+          if(player.blinkUntil===0) player.blinkUntil=performance.now()+500;
+          break;
+        }
+      }
+
+      const exit=getExitItem();
+      if(exit){
+        const r=baseToWorld(exit.bc, exit.br);
+        if(rectsTouchOrOverlap(player.x,player.y,player.w,player.h, r.x,r.y,r.w,r.h)){
+          exitAnim.active=true;
+          exitAnim.t=0;
+          exitAnim.frame=1;
+        }
+      }
+    }
+
+    // ---------- RENDER ----------
+    function drawBackground(){
+      const bg = imgs.bg;
+      if(bg && bg.complete){
+        const sx = W / bg.width;
+        const sy = H / bg.height;
+        const s  = Math.max(sx, sy);
+        const dw = bg.width * s;
+        const dh = bg.height * s;
+        const dx = (W - dw) / 2;
+        const dy = (H - dh) / 2;
+        ctx.drawImage(bg, dx, dy, dw, dh);
+      }else{
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0,0,W,H);
+      }
+    }
+
+    function drawGrid(){
+      ctx.save();
+      ctx.strokeStyle="rgba(255,255,255,0.06)";
+      ctx.lineWidth=1;
+      for(let c=0;c<=BASE_COLS;c++){ const x=c*cellW; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for(let r=0;r<=BASE_ROWS;r++){ const y=r*cellH; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+      ctx.strokeStyle="rgba(255,255,255,0.03)";
+      for(let c=0;c<=COLS;c++){ const x=c*subW; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for(let r=0;r<=ROWS;r++){ const y=r*subH; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function doorImgByNum(n){
+      if(n===1) return imgs.door1;
+      if(n===2) return imgs.door2;
+      if(n===3) return imgs.door3;
+      return null;
+    }
+    function buttonImgByNum(n){
+      if(n===1) return imgs.button1;
+      if(n===2) return imgs.button2;
+      if(n===3) return imgs.button3;
+      return null;
+    }
+
+    function drawItem(it, idx){
+      if(mode==='TEST' && (it.type==='PLAYER' || it.type==='GUARD')) return;
+
+      const t=TYPES[it.type];
+      if(!t) return;
+      const r=(t.place==='base')?baseToWorld(it.bc,it.br):subToWorld(it.c,it.r);
+
+      if(mode==='TEST' && it.type==='DOOR'){
+        const isOpen = !!doorOpenByIndex.get(idx);
+        if(isOpen) return;
+      }
+
+      ctx.save();
+
+      if(it.type==='PLATFORM' && imgs.platform && imgs.platform.complete){
+        ctx.drawImage(imgs.platform, r.x, r.y, r.w, r.h);
+      }
+      else if(it.type==='EXIT'){
+        const im=imgs.exit1;
+        if(im && im.complete) ctx.drawImage(im, r.x, r.y, r.w, r.h);
+        else{ ctx.fillStyle=t.color; ctx.fillRect(r.x,r.y,r.w,r.h); }
+      }
+      else if(it.type==='DOOR'){
+        const im=doorImgByNum(clamp(parseInt(it.num||1,10),1,3));
+        if(im && im.complete) ctx.drawImage(im, r.x, r.y, r.w, r.h);
+        else{ ctx.fillStyle=t.color; ctx.fillRect(r.x,r.y,r.w,r.h); }
+      }
+      else if(it.type==='BUTTON'){
+        const im=buttonImgByNum(clamp(parseInt(it.num||1,10),1,3));
+        if(im && im.complete) ctx.drawImage(im, r.x, r.y, r.w, r.h);
+        else{ ctx.fillStyle=t.color; ctx.fillRect(r.x,r.y,r.w,r.h); }
+      }
+      else if(it.type==='LASER'){
+        drawLaserPodAt(it);
+      }
+      else{
+        ctx.fillStyle=t.color;
+        ctx.fillRect(r.x,r.y,r.w,r.h);
+      }
+
+      if(mode==='EDIT'){
+        if(multiSel.has(idx)){
+          ctx.strokeStyle="rgba(255,255,255,0.9)";
+          ctx.lineWidth=3;
+          ctx.strokeRect(r.x+2,r.y+2,r.w-4,r.h-4);
+        }else if(idx===selectedItemIndex){
+          ctx.strokeStyle="rgba(255,255,255,0.85)";
+          ctx.lineWidth=2;
+          ctx.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // Laser rendering
+    const BEAM_ALPHA=0.65;
+    const POD_SCALE=0.70;
+    const BEAM_OFFSET_FROM_POD=10;
+
+    function laserDirVec(dir){
+      if(dir==='R') return {dx: 1, dy: 0, rot: 0};
+      if(dir==='L') return {dx:-1, dy: 0, rot: Math.PI};
+      if(dir==='U') return {dx: 0, dy:-1, rot:-Math.PI/2};
+      return            {dx: 0, dy: 1, rot: Math.PI/2};
+    }
+
+    function drawLaserPodAt(it){
+      const pod=imgs.laserPod;
+      const r=subToWorld(it.c,it.r);
+      if(pod && pod.complete){
+        const {rot}=laserDirVec(it.dir||'R');
+        const w=pod.width*POD_SCALE, h=pod.height*POD_SCALE;
+        const cx=r.x+r.w/2, cy=r.y+r.h/2;
+        ctx.save();
+        ctx.translate(cx,cy);
+        ctx.rotate(rot);
+        ctx.drawImage(pod, -w/2, -h/2, w, h);
+        ctx.restore();
+      }else{
+        ctx.fillStyle="#ff0000";
+        ctx.fillRect(r.x,r.y,r.w,r.h);
+      }
+    }
+
+    function drawLaserBeams(){
+      ensureInkImage();
+      const solids=getSolidsRects();
+
+      for(const it of level().items){
+        if(it.type!=='LASER') continue;
+
+        const ray=castLaser(it, solids);
+        const {dx,dy}=laserDirVec(it.dir||'R');
+
+        let sx=ray.sx + dx*BEAM_OFFSET_FROM_POD;
+        let sy=ray.sy + dy*BEAM_OFFSET_FROM_POD;
+
+        const ex=ray.ex, ey=ray.ey;
+        const length=Math.hypot(ex-sx, ey-sy);
+        if(length<=2) continue;
+
+        ctx.save();
+        ctx.globalAlpha=BEAM_ALPHA;
+
+        const thickness = 12;
+
+        ctx.translate(sx, sy);
+        const angle=Math.atan2(ey-sy, ex-sx);
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        ctx.rect(0, -thickness/2, length, thickness);
+        ctx.clip();
+
+        ctx.fillStyle = "rgba(255,0,0,0.85)";
+        ctx.fillRect(0, -thickness/2, length, thickness);
+
+        ctx.restore();
+
+        if(mode==='TEST'){
+          drawLaserPodAt(it);
+        }
+      }
+    }
+
+    // Character outlines
+    const OUTLINE_W = 0;
+    const OUTLINE_COLOR = "rgba(255,255,255,0.95)";
+
+    function drawGuards(){
+      for(const g of guards){
+        if(!g.alive) continue;
+
+        if(g.blinkUntil){
+          const on = (Math.floor(performance.now()/70)%2)===0;
+          if(!on) continue;
+        }
+
+        const walking = Math.abs(g.vx)>5 && g.pause<=0;
+        const frame = (walking ? (Math.floor((performance.now()/150)%2)===0 ? imgs.guard1 : imgs.guard2) : imgs.guard1);
+
+        ctx.save();
+        if(frame && frame.complete){
+          ctx.translate(g.x+g.w/2, g.y+g.h/2);
+          if(g.dir<0) ctx.scale(-1,1);
+          ctx.drawImage(frame, -g.w/2, -g.h/2, g.w, g.h);
+        }else{
+          ctx.fillStyle="#8b5a2b";
+          ctx.fillRect(g.x,g.y,g.w,g.h);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawPlayer(){
+      if(!player.alive && !player.blinkUntil) return;
+
+      if(player.blinkUntil){
+        const on = (Math.floor(performance.now()/70)%2)===0;
+        if(!on) return;
+      }
+
+      const grounded=player.grounded;
+      const walking = grounded && Math.abs(player.vx)>20;
+      const jumping = !grounded;
+
+      let img=imgs.mime1;
+      if(jumping) img=imgs.mime2;
+      else if(walking){
+        img = (Math.floor((performance.now()/140)%2)===0) ? imgs.mime1 : imgs.mime2;
+      }
+
+      ctx.save();
+      if(img && img.complete){
+        ctx.translate(player.x+player.w/2, player.y+player.h/2);
+        if(player.faceDir<0) ctx.scale(-1,1);
+        ctx.drawImage(img, -player.w/2, -player.h/2, player.w, player.h);
+      }else{
+        ctx.fillStyle="#2563eb";
+        ctx.fillRect(player.x,player.y,player.w,player.h);
+        ctx.lineWidth=OUTLINE_W;
+        ctx.strokeStyle=OUTLINE_COLOR;
+        ctx.strokeRect(player.x+0.5,player.y+0.5,player.w-1,player.h-1);
+      }
+      ctx.restore();
+    }
+
+    // Hand: attach to player and flip with the character
+    function drawHand(){
+      if(mode !== 'TEST') return;
+      if(!player.alive || player.won) return;
+
+      const im = imgs.hand;
+      if(!im || !im.complete) return;
+
+      const w = 48, h = 43;
+
+      // Wrist anchor ON THE HAND
+      const handAnchor = { x: 4, y: 16 };
+
+      const facingLeft = player.faceDir < 0;
+
+      // Exact pixel positions you specified
+      const worldAnchor = {
+        x: player.x + (facingLeft ? -50 : 80),
+        y: player.y + 58
+      };
+
+      // Aim from player's face toward cursor
+      const faceX = player.x + player.w * 0.58;
+      const faceY = player.y + player.h * 0.35;
+
+      let dx = cursorW.x - faceX;
+      let dy = cursorW.y - faceY;
+
+      // Mirror aim vector when facing left
+      if(facingLeft) dx = -dx;
+
+      const aimAngle = Math.atan2(dy, dx);
+
+      // Default sprite direction: bottom-left → top-right
+      const defaultAngle = Math.atan2(-h, w);
+      const rot = aimAngle - defaultAngle;
+
+      ctx.save();
+      ctx.translate(worldAnchor.x, worldAnchor.y);
+
+      if(facingLeft){
+        ctx.scale(-1, 1);
+        ctx.translate(-w, 0);
+      }
+
+      ctx.rotate(rot);
+
+      // Align wrist anchor on the worldAnchor
+      ctx.translate(-handAnchor.x, handAnchor.y);
+
+      ctx.drawImage(im, 0, -h, w, h);
+
+      ctx.restore();
+    }
+
+    function drawExitAnimatedIfNeeded(){
+      const exit=getExitItem();
+      if(!exit) return;
+      const r=baseToWorld(exit.bc, exit.br);
+
+      let img=imgs.exit1;
+      if(exitAnim.active){
+        if(exitAnim.frame===1) img=imgs.exit1;
+        if(exitAnim.frame===2) img=imgs.exit2;
+        if(exitAnim.frame===3) img=imgs.exit3;
+        if(exitAnim.frame===4) img=imgs.exit4;
+      }
+
+      if(img && img.complete){
+        ctx.drawImage(img, r.x, r.y, r.w, r.h);
+      }else{
+        ctx.fillStyle="#ff00ff";
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+      }
+    }
+
+    function render(){
+      ctx.clearRect(0,0,W,H);
+      drawBackground();
+      drawGrid();
+
+      const items=level().items;
+      for(let i=0;i<items.length;i++) drawItem(items[i], i);
+
+      if(mode==='TEST') drawExitAnimatedIfNeeded();
+
+      drawLaserBeams();
+
+      ctx.save();
+      ctx.translate(inkOffsetX, inkOffsetY);
+      ctx.drawImage(inkCanvas,0,0);
+      ctx.restore();
+
+      if(boxRect && mode==='EDIT'){
+        ctx.save();
+        ctx.strokeStyle="rgba(255,255,255,0.85)";
+        ctx.setLineDash([8,6]);
+        ctx.lineWidth=2;
+        ctx.strokeRect(boxRect.x, boxRect.y, boxRect.w, boxRect.h);
+        ctx.restore();
+      }
+
+      if(mode==='TEST'){
+        drawGuards();
+        drawPlayer();
+        drawHand();
+
+        if((!player.alive && !player.blinkUntil) || player.won){
+          ctx.fillStyle="rgba(0,0,0,0.85)";
+          ctx.fillRect(0,0,W,H);
+          ctx.fillStyle="#fff";
+          ctx.textAlign="center";
+          ctx.font="900 56px system-ui,-apple-system,Segoe UI,Roboto,Arial";
+          ctx.fillText(player.won ? "You win!" : "You lose!", W/2, H/2 - 10);
+          ctx.font="700 22px system-ui,-apple-system,Segoe UI,Roboto,Arial";
+          ctx.fillText("Press R to retry", W/2, H/2 + 32);
+        }
+      }
+
+      ctx.fillStyle="rgba(255,255,255,0.70)";
+      ctx.textAlign="left";
+      ctx.font="700 14px system-ui,-apple-system,Segoe UI,Roboto,Arial";
+      ctx.fillText(`Ink: ${Math.floor(inkLenUsedPx)} / ${Math.floor(MAX_INK_LEN_PX)} px`, 12, 20);
+    }
+
+    // Start
+    (async ()=>{
+      await loadAllAssets();
+      rebuildPalette();
+      resetTestState(false);
+      savePack();
+
+      let last=performance.now();
+      function tick(now){
+        const dt=Math.min(0.033,(now-last)/1000);
+        last=now;
+        updateTestPhysics(dt);
+        render();
+        updateToast();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      setPaintType('PLATFORM');
+    })();
+
+  }catch(err){
+    showError("Script crashed — paste this into the chat if needed:\n\n" + (err && (err.stack || err.message) ? (err.stack || err.message) : String(err)));
+  }
+})();
+</script>
+</body>
+</html>

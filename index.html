@@ -1,0 +1,2026 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Crime Mime — Platformer</title>
+  <style>
+    :root{
+      --bg:#000;
+      --ui:#fff;
+      --muted:rgba(255,255,255,.7);
+      --line:rgba(255,255,255,.16);
+      --orange:#ff8c00;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ui)}
+    #wrap{width:min(98vw,1700px);margin:12px auto;position:relative;}
+    canvas{width:100%;height:auto;display:block;background:#000;border:1px solid var(--line);border-radius:14px;touch-action:none;user-select:none;}
+
+    #fsBtn{
+      position:absolute;top:14px;right:14px;width:44px;height:40px;
+      display:grid;place-items:center;border-radius:12px;
+      border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.40);
+      color:#fff;cursor:pointer;backdrop-filter: blur(6px);z-index:10;
+    }
+    #fsBtn:hover{background:rgba(255,255,255,.10)}
+    #fsBtn:active{transform:translateY(1px)}
+    #fsBtn.hidden{display:none}
+
+    #helpBtn{
+      position:absolute;top:14px;left:14px;width:44px;height:40px;
+      display:grid;place-items:center;border-radius:12px;
+      border:1px solid rgba(255,140,0,.55);background:rgba(0,0,0,.40);
+      color:var(--orange);cursor:pointer;font-weight:900;font-size:22px;
+      backdrop-filter: blur(6px);z-index:10;
+    }
+    #helpBtn:hover{background:rgba(255,140,0,.12)}
+    #helpBtn:active{transform:translateY(1px)}
+
+    .toast{
+      position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+      background:rgba(255,255,255,.10);color:#fff;padding:10px 12px;border-radius:12px;
+      font-size:12px;pointer-events:none;opacity:0;transition:opacity .15s ease;
+      max-width:min(92vw,720px);text-align:center;z-index:10001;
+      border:1px solid rgba(255,255,255,.18);backdrop-filter: blur(6px);
+    }
+    .toast.show{opacity:1}
+
+    .modalWrap{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+      z-index:10000;padding:18px;pointer-events:none;
+    }
+    .modalWrap.show{display:flex}
+    .modal{
+      pointer-events:auto;width:min(780px,92vw);
+      border:1px solid var(--line);border-radius:18px;
+      background:rgba(0,0,0,.45);backdrop-filter: blur(6px);
+      box-shadow:0 24px 80px rgba(0,0,0,.35);
+      padding:14px 14px 12px;
+    }
+    .modal h2{margin:0 0 8px 0;font-size:26px;letter-spacing:.2px}
+    .modal p{margin:0 0 12px 0;color:var(--muted);line-height:1.35}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    button{
+      font:inherit;border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.10);color:var(--ui);
+      padding:10px 14px;border-radius:12px;cursor:pointer;
+    }
+    button:hover{background:rgba(255,255,255,.16)}
+    button:active{transform:translateY(1px)}
+    .spacer{flex:1}
+
+    .pauseActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .pauseHint{margin-top:10px;color:rgba(255,255,255,.70);font-size:13px;line-height:1.25}
+
+    #tipsModal h3{margin:12px 0 4px 0;font-size:16px;letter-spacing:.2px;color:var(--orange)}
+    #tipsModal p{margin:0 0 8px 0}
+    #tipsModal .divider{height:1px;background:rgba(255,255,255,.14);margin:12px 0}
+  </style>
+</head>
+<body>
+
+<div id="wrap">
+  <canvas id="cv" width="1600" height="900"></canvas>
+  <button id="helpBtn" title="Tips" aria-label="Tips">?</button>
+  <button id="fsBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+</div>
+
+<div class="modalWrap" id="modalWrap">
+  <div class="modal">
+    <h2 id="modalTitle">—</h2>
+    <p id="modalMsg">—</p>
+    <div class="row">
+      <button id="modalRetry">Retry</button>
+      <button id="modalQuit">Quit</button>
+      <div class="spacer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modalWrap" id="pauseWrap">
+  <div class="modal">
+    <h2>PAUSED</h2>
+    <div class="pauseActions">
+      <button id="pauseResume">Resume</button>
+      <button id="pauseRetry">Retry</button>
+      <button id="pauseSkip">Skip Level</button>
+      <button id="pauseQuit">Quit</button>
+    </div>
+    <div class="pauseHint">Esc = resume • R = retry • N = skip • Q = quit</div>
+  </div>
+</div>
+
+<div class="modalWrap" id="tipsWrap">
+  <div class="modal" id="tipsModal">
+    <h2>Tips</h2>
+
+    <h3>Imaginary Line</h3>
+    <p>Draw the Imaginary Line like you’re doing a trick. It becomes real. It blocks, it lifts, it shoves… and it’s your only “weapon” that doesn’t look like one. Jump OFF of it to erase the line. You can only use one at a time, so make it count.</p>
+
+    <h3>Lasers</h3>
+    <p>Red beams. Zero mercy. If you touch it, you become an unlicensed special effect.</p>
+
+    <h3>Guards</h3>
+    <p>They’re on patrol with the confidence of a guy who’s never been wrong in his life. If they see you, it’s curtains. But they’re not geniuses: hide behind the Imaginary Line, push them with the Line, or drop straight onto their head.</p>
+
+    <h3>Doors</h3>
+    <p>Locked means the show isn’t over yet. Every door answers to a button somewhere. Make something move onto it: sliding the Imaginary Line across it, shoving it, triggering it with intent.</p>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <button id="tipsClose">Close</button>
+      <div class="spacer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ===== canvas =====
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+
+  // ===== UI =====
+  const fsBtn = document.getElementById('fsBtn');
+  const helpBtn = document.getElementById('helpBtn');
+
+  const toastEl = document.getElementById('toast');
+
+  const modalWrap = document.getElementById('modalWrap');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMsg = document.getElementById('modalMsg');
+  const modalRetry = document.getElementById('modalRetry');
+  const modalQuit = document.getElementById('modalQuit');
+
+  const pauseWrap = document.getElementById('pauseWrap');
+  const pauseResume = document.getElementById('pauseResume');
+  const pauseRetry = document.getElementById('pauseRetry');
+  const pauseSkip = document.getElementById('pauseSkip');
+  const pauseQuit = document.getElementById('pauseQuit');
+
+  const tipsWrap = document.getElementById('tipsWrap');
+  const tipsClose = document.getElementById('tipsClose');
+
+  // ===== helpers =====
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const sign=(v)=>(v>0)-(v<0);
+  const damp=(v,k,dt)=> v*Math.exp(-k*dt);
+  const rectsOverlap=(ax,ay,aw,ah,bx,by,bw,bh)=> ax<bx+bw && ax+aw>bx && ay<by+bh && ay+ah>by;
+  const pointInRect=(x,y,r)=> x>=r.x && x<r.x+r.w && y>=r.y && y<r.y+r.h;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    toastEl._t = performance.now();
+  }
+  function updateToast(){
+    if(toastEl.classList.contains('show') && performance.now()-(toastEl._t||0)>1800){
+      toastEl.classList.remove('show');
+    }
+  }
+  function showModal(title, msg){
+    modalTitle.textContent = title || "";
+    modalMsg.textContent = msg || "";
+    modalWrap.classList.add('show');
+  }
+  function hideModal(){ modalWrap.classList.remove('show'); }
+
+  function pointerToCanvas(e){
+    const r=cv.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) };
+  }
+  let cursorW = { x: W/2, y: H/2 };
+  cv.addEventListener('pointermove', (e)=>{ cursorW = pointerToCanvas(e); }, {passive:true});
+
+  // ===== grid sizing =====
+  const BASE_COLS=16, BASE_ROWS=9, SUB=3;
+  const COLS=BASE_COLS*SUB, ROWS=BASE_ROWS*SUB;
+  const cellW=W/BASE_COLS, cellH=H/BASE_ROWS;
+  const subW=cellW/SUB, subH=cellH/SUB;
+
+  const subToWorld=(c,r)=>({ x:c*subW, y:r*subH, w:subW, h:subH });
+  const baseToWorld=(bc,br)=>({ x:bc*cellW, y:br*cellH, w:cellW, h:cellH });
+
+  // ===== assets =====
+  const ASSET_LIST = [
+    ["bg", "background.jpg"],
+    ["platform", "platformtile.png"],
+    ["laserPod", "laser.png"],
+    ["hand", "hand.png"],
+    ["mime1", "mime1.png"],
+    ["mime2", "mime2.png"],
+    ["guard1", "guard1.png"],
+    ["guard2", "guard2.png"],
+    ["exit1", "exit1.png"], ["exit2", "exit2.png"], ["exit3", "exit3.png"], ["exit4", "exit4.png"],
+    ["button1", "button1.png"], ["button2", "button2.png"], ["button3", "button3.png"],
+    ["door1", "door1.png"], ["door2", "door2.png"], ["door3", "door3.png"],
+    ["menuPlay", "menuplay.png"],
+    ["menuLevel", "menulevelselect.png"],
+    ["youWin", "youwin.png"],
+    ["mimex1", "mimex1.png"], ["mimex2", "mimex2.png"], ["mimex3", "mimex3.png"], ["mimex4", "mimex4.png"],
+    ["guardx1", "guardx1.png"], ["guardx2", "guardx2.png"], ["guardx3", "guardx3.png"], ["guardx4", "guardx4.png"],
+    ["cap1", "capture1.png"], ["cap2", "capture2.png"], ["cap3", "capture3.png"], ["cap4", "capture4.png"],
+  ];
+  const imgs = {};
+  function loadImage(name, filename){
+    return new Promise((resolve)=>{
+      const img = new Image();
+      img.onload = ()=>{ imgs[name]=img; resolve(true); };
+      img.onerror = ()=>{ imgs[name]=null; resolve(false); };
+      img.src = filename;
+    });
+  }
+  async function loadAllImages(){
+    await Promise.all(ASSET_LIST.map(([n,f])=>loadImage(n,f)));
+  }
+
+  // ===== audio =====
+  const SFX_FILES = {
+    stepA: "foley_footstep_concrete_2.wav",
+    stepB: "foley_footstep_concrete_4.wav",
+    jump:  "jump_short.wav",
+    vib:   "vibraphone_mystery.wav",
+    line:  "white_noise_long.wav",
+    boom:  "explosion_large.wav",
+    splat: "crunch_splat.wav",
+    lock:  "lock_quick.wav",
+    toggle:"toggle_on.wav",
+    confirm:"sci_fi_confirm.wav",
+    positive:"8_bit_positive_long.wav",
+    doorOpen:"door_open.wav",
+    doorClose:"door_close.wav",
+    music:"Prison Break en 8 Bits.mp3",
+  };
+
+  const audio = { unlocked:false, sfx:{}, lineLoop:null, music:null, musicTargetVol:0.55, lineVol:0.08 };
+
+  function mkAudio(src, {loop=false, vol=1}={}){
+    const a = new Audio(src);
+    a.loop = !!loop;
+    a.preload = "auto";
+    a.volume = vol;
+    return a;
+  }
+  function initAudio(){
+    if(audio.unlocked) return;
+    audio.unlocked = true;
+    for(const [k,src] of Object.entries(SFX_FILES)){
+      if(k==="music") continue;
+      audio.sfx[k] = mkAudio(src, {loop:false, vol:1});
+    }
+    audio.lineLoop = mkAudio(SFX_FILES.line, {loop:true, vol:audio.lineVol});
+    audio.music = mkAudio(SFX_FILES.music, {loop:true, vol:audio.musicTargetVol});
+  }
+  function safePlay(a){ try{ a && a.play().catch(()=>{}); }catch{} }
+  function safeStop(a){ try{ a && a.pause(); }catch{} }
+
+  function playSFX(name, vol=1){
+    if(!audio.unlocked) return;
+    const a = audio.sfx[name];
+    if(!a) return;
+    try{
+      a.pause(); a.currentTime = 0;
+      a.volume = clamp(vol,0,1);
+      a.play().catch(()=>{});
+    }catch{}
+  }
+  function setLineLoop(on){
+    if(!audio.unlocked || !audio.lineLoop) return;
+    if(on){
+      audio.lineLoop.volume = audio.lineVol;
+      safePlay(audio.lineLoop);
+    }else{
+      safeStop(audio.lineLoop);
+      try{ audio.lineLoop.currentTime = 0; }catch{}
+    }
+  }
+  function ensureMusicAlwaysPlaying(){
+    if(!audio.unlocked || !audio.music) return;
+    audio.music.volume = audio.musicTargetVol;
+    if(audio.music.paused) safePlay(audio.music);
+  }
+  function unlockAudioFromGesture(){
+    initAudio();
+    playSFX("vib", 0.0001);
+    ensureMusicAlwaysPlaying();
+  }
+  window.addEventListener('pointerdown', unlockAudioFromGesture, {once:true});
+  window.addEventListener('keydown', unlockAudioFromGesture, {once:true});
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) ensureMusicAlwaysPlaying(); });
+
+  // ===== Imaginary Line =====
+  const lineCanvas=document.createElement('canvas');
+  lineCanvas.width=W; lineCanvas.height=H;
+  const lctx=lineCanvas.getContext('2d');
+  let lineOffsetX=0, lineOffsetY=0;
+  let lineImg=null, lineDirty=true;
+  const BRUSH=10, LINE_ALPHA_THRESHOLD=12, SAMPLE_STEP=4;
+  const MAX_LINE_LEN_SUBCELLS=16;
+  const MAX_LINE_LEN_PX=MAX_LINE_LEN_SUBCELLS*subW;
+  let lineLenUsedPx=0;
+  let lineHasAny=false;
+
+  // Track per-frame movement of the line so it can shove guards + trigger buttons "only while moving".
+  let lineMovedThisFrame=false;
+  let lineDeltaThisFrame={dx:0, dy:0};
+
+  function ensureLineImage(){
+    if(!lineDirty && lineImg) return;
+    lineImg=lctx.getImageData(0,0,W,H);
+    lineDirty=false;
+  }
+  function lineSolidWorld(x,y){
+    ensureLineImage();
+    const bx=Math.floor(clamp(x-lineOffsetX,0,W-1));
+    const by=Math.floor(clamp(y-lineOffsetY,0,H-1));
+    return lineImg.data[(by*W+bx)*4+3] > LINE_ALPHA_THRESHOLD;
+  }
+  function hitsLineAtRect(x,y,w,h){
+    const left=x,right=x+w,top=y,bottom=y+h;
+    for(let px=left;px<=right;px+=SAMPLE_STEP){
+      if(lineSolidWorld(px,top) || lineSolidWorld(px,bottom)) return true;
+    }
+    for(let py=top;py<=bottom;py+=SAMPLE_STEP){
+      if(lineSolidWorld(left,py) || lineSolidWorld(right,py)) return true;
+    }
+    return false;
+  }
+  function hitsLineSide(ent){
+    const insetY = 8;
+    const band = 6;
+    const leftX = ent.x - 1;
+    const rightX = ent.x + ent.w + 1;
+    const y0 = ent.y + insetY;
+    const y1 = ent.y + ent.h - insetY;
+    for(let y=y0; y<=y1; y+=SAMPLE_STEP){
+      for(let x=leftX; x>=leftX-band; x-=SAMPLE_STEP){ if(lineSolidWorld(x,y)) return true; }
+      for(let x=rightX; x<=rightX+band; x+=SAMPLE_STEP){ if(lineSolidWorld(x,y)) return true; }
+    }
+    return false;
+  }
+  function clearLineAll(){
+    lctx.clearRect(0,0,W,H);
+    lineOffsetX=0; lineOffsetY=0;
+    lineDirty=true;
+    lineLenUsedPx=0;
+    lineHasAny=false;
+  }
+
+  let drawing=false;
+  let lastLineP=null;
+  function beginLine(){
+    lctx.save();
+    lctx.lineCap='round';
+    lctx.lineJoin='round';
+    lctx.strokeStyle='#fff';
+    lctx.fillStyle='#fff';
+    lctx.lineWidth=BRUSH;
+    lctx.setLineDash([2, 14]);
+    lctx.lineDashOffset = 0;
+  }
+  function endLine(){ lctx.restore(); }
+
+  function lineStrokeTo(worldP){
+    if(lineLenUsedPx>=MAX_LINE_LEN_PX) return;
+    const p={ x:worldP.x-lineOffsetX, y:worldP.y-lineOffsetY };
+    if(!lastLineP){
+      lastLineP=p;
+      lctx.beginPath(); lctx.arc(p.x,p.y,BRUSH/2,0,Math.PI*2); lctx.fill();
+      lineDirty=true; lineHasAny=true;
+      return;
+    }
+    const dx=p.x-lastLineP.x, dy=p.y-lastLineP.y;
+    const seg=Math.hypot(dx,dy);
+    if(seg<=0.001) return;
+
+    const remaining=MAX_LINE_LEN_PX-lineLenUsedPx;
+    const t=(seg<=remaining)?1:(remaining/seg);
+    const q={ x:lastLineP.x+dx*t, y:lastLineP.y+dy*t };
+
+    const mid={ x:(lastLineP.x+q.x)/2, y:(lastLineP.y+q.y)/2 };
+    lctx.beginPath();
+    lctx.moveTo(lastLineP.x,lastLineP.y);
+    lctx.quadraticCurveTo(lastLineP.x,lastLineP.y,mid.x,mid.y);
+    lctx.stroke();
+
+    lineLenUsedPx += Math.hypot(q.x-lastLineP.x,q.y-lastLineP.y);
+    lineLenUsedPx = Math.min(lineLenUsedPx, MAX_LINE_LEN_PX);
+    lastLineP=q;
+    lineDirty=true; lineHasAny=true;
+  }
+
+  function pushLineBy(dx,dy){
+    if(dx===0 && dy===0) return;
+    lineOffsetX += dx;
+    lineOffsetY += dy;
+    lineDirty=true;
+
+    // record per-frame delta
+    lineMovedThisFrame = true;
+    lineDeltaThisFrame.dx += dx;
+    lineDeltaThisFrame.dy += dy;
+  }
+
+  // ===== level schema / loading =====
+  const TYPES={
+    PLAYER:'PLAYER', GUARD:'GUARD', PLATFORM:'PLATFORM',
+    EXIT:'EXIT', DOOR:'DOOR', LASER:'LASER', BUTTON:'BUTTON',
+  };
+
+  const DEFAULT_LEVELS = [
+    {
+      name:"Demo 1",
+      items:[
+        {type:'PLAYER', bc:1, br:6},
+        {type:'EXIT', bc:14, br:6},
+        ...Array.from({length:16}, (_,i)=>({type:'PLATFORM', bc:i, br:7})),
+        {type:'PLATFORM', bc:6, br:6},{type:'PLATFORM', bc:7, br:6},{type:'PLATFORM', bc:10, br:6},
+        {type:'DOOR', bc:12, br:6, num:1, start:'closed'},
+        {type:'BUTTON', bc:9, br:7, num:1, btnType:'toggle'},
+        {type:'LASER', c: (3*SUB), r:(2*SUB), dir:'D'},
+        {type:'GUARD', bc:5, br:6},
+      ]
+    },
+    {
+      name:"Demo 2",
+      items:[
+        {type:'PLAYER', bc:1, br:6},
+        {type:'EXIT', bc:14, br:2},
+        ...Array.from({length:6}, (_,i)=>({type:'PLATFORM', bc:i, br:7})),
+        ...Array.from({length:5}, (_,i)=>({type:'PLATFORM', bc:11+i, br:7})),
+        {type:'PLATFORM', bc:6, br:5},{type:'PLATFORM', bc:7, br:5},{type:'PLATFORM', bc:8, br:5},
+        {type:'PLATFORM', bc:12, br:3},{type:'PLATFORM', bc:13, br:3},{type:'PLATFORM', bc:14, br:3},
+        {type:'LASER', c:(9*SUB), r:(2*SUB), dir:'R'},
+        {type:'GUARD', bc:12, br:6},
+      ]
+    }
+  ];
+
+  function normalizeItem(it){
+    if(!it || typeof it!=='object') return null;
+    if(!it.type || !TYPES[it.type]) return null;
+    if(it.type==='DOOR'){ if(it.num==null) it.num=1; if(!it.start) it.start='closed'; }
+    if(it.type==='BUTTON'){ if(it.num==null) it.num=1; if(!it.btnType) it.btnType='toggle'; }
+    if(it.type==='LASER' && !it.dir) it.dir='R';
+    return it;
+  }
+  function sanitizePack(p){
+    if(!p || typeof p!=='object') return null;
+    if(!Array.isArray(p.levels)) return null;
+    const out = { levels: [] };
+    for(const lv of p.levels){
+      const safe = { name: (lv && lv.name) ? String(lv.name) : 'Level', items: [] };
+      const items = (lv && Array.isArray(lv.items)) ? lv.items : [];
+      for(const raw of items){
+        const it = normalizeItem(raw);
+        if(it) safe.items.push(it);
+      }
+      out.levels.push(safe);
+    }
+    return out;
+  }
+
+  let LEVELS = [...DEFAULT_LEVELS];
+
+  async function loadLevels(){
+    try{
+      const res = await fetch('./levels.json', { cache:'no-store' });
+      if(!res.ok) throw new Error(`levels.json HTTP ${res.status}`);
+      const data = await res.json();
+      const pack = sanitizePack(data);
+      if(!pack || !pack.levels || !pack.levels.length) throw new Error("levels.json invalid/empty");
+      LEVELS = pack.levels;
+      toast(`Loaded ${LEVELS.length} levels.`);
+    }catch(err){
+      console.warn("levels.json load failed; using DEFAULT_LEVELS", err);
+      LEVELS = [...DEFAULT_LEVELS];
+      toast("Using built-in demo levels (levels.json failed).");
+    }
+  }
+
+  // ===== progress =====
+  const PROG_KEY = 'crime_mime_progress_v1';
+  function loadProgress(){
+    try{
+      const raw = localStorage.getItem(PROG_KEY);
+      if(!raw) return { unlockedMax: 1, completed: {} };
+      const p = JSON.parse(raw);
+      if(!p || typeof p !== 'object') throw 0;
+      if(typeof p.unlockedMax !== 'number') p.unlockedMax = 1;
+      if(!p.completed || typeof p.completed !== 'object') p.completed = {};
+      p.unlockedMax = Math.max(1, Math.floor(p.unlockedMax));
+      return p;
+    }catch{
+      return { unlockedMax: 1, completed: {} };
+    }
+  }
+  function saveProgress(){ localStorage.setItem(PROG_KEY, JSON.stringify(progress)); }
+  let progress = loadProgress();
+  function markCompleted(levelNum){
+    progress.completed[String(levelNum)] = true;
+    if(levelNum < LEVELS.length) progress.unlockedMax = Math.max(progress.unlockedMax, levelNum+1);
+    saveProgress();
+  }
+  function isCompleted(levelNum){ return !!progress.completed[String(levelNum)]; }
+  function isUnlocked(levelNum){ return levelNum <= progress.unlockedMax; }
+  function resetProgress(){
+    progress = { unlockedMax: 1, completed: {} };
+    saveProgress();
+    playSFX("toggle", 0.7);
+    toast("Progress reset.");
+  }
+
+  // ===== item rect utils =====
+  function hasSubCR(it){ return it && Number.isFinite(it.c) && Number.isFinite(it.r); }
+  function hasBaseBCR(it){ return it && Number.isFinite(it.bc) && Number.isFinite(it.br); }
+  function itemToSubRect(it){
+    if(hasSubCR(it)) return subToWorld(it.c, it.r);
+    if(hasBaseBCR(it)){
+      const c = it.bc * SUB + Math.floor(SUB/2);
+      const r = it.br * SUB + Math.floor(SUB/2);
+      return subToWorld(c, r);
+    }
+    return {x:0,y:0,w:subW,h:subH};
+  }
+
+  // ===== game state =====
+  const MODE = { INTRO:"INTRO", SELECT:"SELECT", PLAY:"PLAY", WIN:"WIN" };
+  let mode = MODE.INTRO;
+
+  const PLAYER_W=78, PLAYER_H=92;
+  const player={ x:0,y:0,vx:0,vy:0, w:PLAYER_W,h:PLAYER_H, alive:true, won:false, grounded:false, groundedType:null, faceDir:1 };
+
+  const guards=[];
+  const GUARD_W=78, GUARD_H=92;
+
+  const GRAV=2300, MAX_SPEED=560, JUMP_V=900;
+  const ACCEL_GROUND=3600, ACCEL_AIR=2200;
+  const STOP_DAMP_GROUND=18, STOP_DAMP_AIR=6;
+
+  const PUSH_MAX_PER_FRAME=22;
+  const LIFT_MAX_PER_FRAME=120;
+
+  let playIndex = 0;
+  let paused=false;
+  let isTransitioning=false;
+  let levelCompleteLatched=false;
+
+  let playerAnim=null;    // {kind:"explode"|"capture", t, frame, ...}
+  let pendingModal=null;  // {title,msg,atTime}
+
+  let keys=new Set();
+  let prevJumpDown=false, jumpQueued=false;
+
+  let doorOpenByIndex=new Map();
+  let singleUseConsumed=new Set();
+  let buttonPressedPrev=new Map();
+  let exitAnim = { active:false, t:0, frame:1 };
+
+  // ===== door/button =====
+  function resetDoorsFromLevel(items){
+    doorOpenByIndex=new Map();
+    for(let i=0;i<items.length;i++){
+      const it=items[i];
+      if(it.type!=='DOOR') continue;
+      doorOpenByIndex.set(i, it.start==='open');
+    }
+  }
+  function applyButtonPress(btnItem, items){
+    const num=btnItem.num||1;
+    const btnType=(btnItem.btnType||'toggle');
+
+    const affected=[];
+    for(let i=0;i<items.length;i++){
+      const it=items[i];
+      if(it.type==='DOOR' && (it.num||1)===num) affected.push(i);
+    }
+    const prevStates = affected.map(i => !!doorOpenByIndex.get(i));
+
+    if(btnType==='single'){
+      if(singleUseConsumed.has(num)) return;
+      for(const i of affected) doorOpenByIndex.set(i,true);
+      singleUseConsumed.add(num);
+    }else{
+      for(const i of affected) doorOpenByIndex.set(i, !doorOpenByIndex.get(i));
+    }
+
+    for(let j=0;j<affected.length;j++){
+      const idx=affected[j];
+      const before=prevStates[j];
+      const after=!!doorOpenByIndex.get(idx);
+      if(before!==after){
+        if(after) playSFX("doorOpen", 0.85);
+        else playSFX("doorClose", 0.85);
+      }
+    }
+    playSFX("toggle", 0.65);
+  }
+  function checkButtons(items){
+    for(let i=0;i<items.length;i++){
+      const it=items[i];
+      if(it.type!=='BUTTON') continue;
+
+      const r=itemToSubRect(it);
+      const playerTouch=rectsOverlap(player.x,player.y,player.w,player.h, r.x,r.y,r.w,r.h);
+      const lineTouch=lineSolidWorld(r.x+r.w/2, r.y+r.h/2);
+      const pressedNow = playerTouch || (lineTouch && lineMovedThisFrame);
+
+      const prev = !!buttonPressedPrev.get(i);
+      if(pressedNow && !prev){
+        applyButtonPress(it, items);
+        buttonPressedPrev.set(i,true);
+      }
+      if(!pressedNow && prev){
+        buttonPressedPrev.set(i,false);
+      }
+    }
+  }
+
+  // ===== solids =====
+  function currentLevelItems(){
+    const lv = LEVELS[playIndex];
+    return (lv && Array.isArray(lv.items)) ? lv.items : [];
+  }
+  function getPlatformRects(items){
+    const out=[];
+    for(const it of items){ if(it.type==='PLATFORM') out.push(baseToWorld(it.bc,it.br)); }
+    return out;
+  }
+  function getDoorRectsClosed(items){
+    const out=[];
+    for(let i=0;i<items.length;i++){
+      const it=items[i];
+      if(it.type!=='DOOR') continue;
+      const isOpen = !!doorOpenByIndex.get(i);
+      if(!isOpen) out.push(baseToWorld(it.bc,it.br));
+    }
+    return out;
+  }
+  function getSolidsRects(items){
+    return [...getPlatformRects(items), ...getDoorRectsClosed(items)];
+  }
+
+  // ===== starting positions =====
+  function getPlayerStart(items){
+    const it=items.find(x=>x.type==='PLAYER');
+    if(it && Number.isFinite(it.bc) && Number.isFinite(it.br)){
+      const r=baseToWorld(it.bc,it.br);
+      return {x:r.x+(r.w-player.w)/2, y:r.y-player.h};
+    }
+    return {x:50,y:50};
+  }
+  function getExitItem(items){ return items.find(x=>x.type==='EXIT')||null; }
+
+  // ===== lasers =====
+  function laserDirVec(dir){
+    if(dir==='R') return {dx: 1, dy: 0, rot: 0};
+    if(dir==='L') return {dx:-1, dy: 0, rot: Math.PI};
+    if(dir==='U') return {dx: 0, dy:-1, rot:-Math.PI/2};
+    return            {dx: 0, dy: 1, rot: Math.PI/2};
+  }
+  function castLaser(it, solids, items){
+    const w=itemToSubRect(it);
+    const sx=w.x+w.w/2, sy=w.y+w.h/2;
+
+    let dx=0,dy=0;
+    if(it.dir==='R') dx=1;
+    if(it.dir==='L') dx=-1;
+    if(it.dir==='U') dy=-1;
+    if(it.dir==='D') dy=1;
+
+    const step=2;
+    let x=sx, y=sy;
+    let px=x, py=y;
+
+    const maxSteps=7000;
+    for(let i=0;i<maxSteps;i++){
+      px=x; py=y;
+      x+=dx*step; y+=dy*step;
+
+      if(x<0||x>=W||y<0||y>=H) return {sx,sy,ex:px,ey:py};
+      if(lineSolidWorld(x,y)) return {sx,sy,ex:px,ey:py};
+
+      for(const r of solids){
+        if(pointInRect(x,y,r)) return {sx,sy,ex:px,ey:py};
+      }
+      for(const em of items){
+        if(em.type!=='LASER' || em===it) continue;
+        const rr=itemToSubRect(em);
+        if(pointInRect(x,y,rr)) return {sx,sy,ex:px,ey:py};
+      }
+    }
+    return {sx,sy,ex:x,ey:y};
+  }
+
+  function computeLaserBeams(items, solids){
+    const beams=[];
+    for(const it of items){
+      if(it.type!=='LASER') continue;
+      const ray=castLaser(it, solids, items);
+      const {dx,dy}=laserDirVec(it.dir||'R');
+      const BEAM_OFFSET_FROM_POD=10;
+      const sx=ray.sx + dx*BEAM_OFFSET_FROM_POD;
+      const sy=ray.sy + dy*BEAM_OFFSET_FROM_POD;
+      beams.push({sx,sy,ex:ray.ex,ey:ray.ey, dir:(it.dir||'R')});
+    }
+    return beams;
+  }
+
+  function segmentToBeamRect(beam){
+    const thickness=12;
+    if(Math.abs(beam.ey - beam.sy) < 0.5){
+      const y = beam.sy - thickness/2;
+      const x0 = Math.min(beam.sx, beam.ex);
+      const x1 = Math.max(beam.sx, beam.ex);
+      return {x:x0, y:y, w:(x1-x0), h:thickness, axis:"H", yMid:beam.sy};
+    }else if(Math.abs(beam.ex - beam.sx) < 0.5){
+      const x = beam.sx - thickness/2;
+      const y0 = Math.min(beam.sy, beam.ey);
+      const y1 = Math.max(beam.sy, beam.ey);
+      return {x:x, y:y0, w:thickness, h:(y1-y0), axis:"V", xMid:beam.sx};
+    }
+    const x0=Math.min(beam.sx, beam.ex), x1=Math.max(beam.sx, beam.ex);
+    const y0=Math.min(beam.sy, beam.ey), y1=Math.max(beam.sy, beam.ey);
+    return {x:x0, y:y0, w:x1-x0, h:y1-y0, axis:"B"};
+  }
+
+  function killPlayerByLaser(){
+    if(playerAnim || pendingModal) return;
+    playSFX("boom", 0.95);
+    playerAnim = { kind:"explode", t:0, frame:1, x:player.x, y:player.y, w:player.w, h:player.h, faceDir: player.faceDir };
+    player.vx=0; player.vy=0;
+    player.alive=false;
+    pendingModal = { title:"You've been 'Sploded!", msg:"", atTime: performance.now() + 600 };
+  }
+  function killGuardByLaser(g){
+    if(!g || !g.alive) return;
+    playSFX("boom", 0.85);
+    g.alive=false;
+    g.deadPose = { t:0, frame:1, x:g.x, y:g.y, w:g.w, h:g.h };
+  }
+
+  function lasersAffectEntities(solids, items, beams){
+    for(const beam of beams){
+      const br=segmentToBeamRect(beam);
+
+      if(player.alive && !playerAnim){
+        if(rectsOverlap(player.x,player.y,player.w,player.h, br.x,br.y,br.w,br.h)){
+          killPlayerByLaser();
+        }
+      }
+
+      for(const g of guards){
+        if(!g.alive) continue;
+        if(rectsOverlap(g.x,g.y,g.w,g.h, br.x,br.y,br.w,br.h)){
+          killGuardByLaser(g);
+        }
+      }
+    }
+  }
+
+  // ===== guards =====
+  function guardSeesPlayer(g, solids){
+    const gx=g.x+g.w/2, gy=g.y+g.h/2;
+    const dir=g.dir;
+    const step=6;
+    let x=gx, y=gy;
+    for(let i=0;i<Math.floor(900/step);i++){
+      x += dir*step;
+      if(lineSolidWorld(x,y)) return false;
+      for(const r of solids){ if(pointInRect(x,y,r)) return false; }
+
+      const px=player.x+player.w/2, py=player.y+player.h/2;
+      if(dir>0 && px < gx) continue;
+      if(dir<0 && px > gx) continue;
+
+      const near = Math.abs(py - y) <= (g.h/2 + 10);
+      const ahead = Math.abs(px - x) <= (player.w/2 + step);
+      if(near && ahead) return true;
+    }
+    return false;
+  }
+
+  function pointHitsAnyFloor(x,y,solids){
+    for(const r of solids) if(pointInRect(x,y,r)) return true;
+    return lineSolidWorld(x,y);
+  }
+
+  function guardWouldHitLaserNext(g, beams){
+    const lookAhead = 10;
+    const fx = (g.dir>0) ? (g.x + g.w + lookAhead) : (g.x - lookAhead);
+    const fy = g.y + g.h*0.55;
+    for(const beam of beams){
+      const br=segmentToBeamRect(beam);
+      if(pointInRect(fx, fy, br)){
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function shoveGuardByLineDelta(g, solids){
+    if(!lineMovedThisFrame) return;
+    if(!g.alive) return;
+    const touching = hitsLineAtRect(g.x,g.y,g.w,g.h);
+    if(!touching) return;
+
+    const dx = lineDeltaThisFrame.dx;
+    const dy = lineDeltaThisFrame.dy;
+    if(dx===0 && dy===0) return;
+
+    const prevX=g.x, prevY=g.y;
+
+    g.x += dx;
+    for(const p of solids){
+      if(rectsOverlap(g.x,g.y,g.w,g.h, p.x,p.y,p.w,p.h)){
+        g.x = prevX;
+        break;
+      }
+    }
+
+    g.y += dy;
+    for(const p of solids){
+      if(rectsOverlap(g.x,g.y,g.w,g.h, p.x,p.y,p.w,p.h)){
+        g.y = prevY;
+        break;
+      }
+    }
+  }
+
+  function guardStep(g, dt, solids, items, beams){
+    if(!g.alive) return;
+
+    g.vy += GRAV*dt;
+
+    if(g.pause<=0 && guardWouldHitLaserNext(g, beams)){
+      g.vx=0; g.dir*=-1; g.pause=1.0;
+    }
+
+    if(g.pause>0){ g.pause-=dt; g.vx=0; }
+    else g.vx=g.dir*140;
+
+    if(g.pause<=0){
+      const footY = g.y + g.h + 2;
+      const frontX = (g.dir>0) ? (g.x + g.w + 10) : (g.x - 10);
+      const underNow = pointHitsAnyFloor(g.x + g.w/2, footY, solids);
+      if(underNow){
+        const underFront = pointHitsAnyFloor(frontX, footY, solids);
+        if(!underFront){
+          g.vx=0; g.dir*=-1; g.pause=1.0;
+        }
+      }
+    }
+
+    const prevX=g.x, prevY=g.y;
+
+    g.x += g.vx*dt;
+    for(const p of solids){
+      if(rectsOverlap(g.x,g.y,g.w,g.h, p.x,p.y,p.w,p.h)){
+        if(g.vx>0) g.x=p.x-g.w; else if(g.vx<0) g.x=p.x+p.w;
+        g.vx=0; g.dir*=-1; g.pause=1.0;
+      }
+    }
+    if(hitsLineAtRect(g.x,g.y,g.w,g.h)){
+      g.x=prevX; g.vx=0; g.dir*=-1; g.pause=1.0;
+    }
+
+    g.y += g.vy*dt;
+    for(const p of solids){
+      const prevBottom=prevY+g.h;
+      const newBottom=g.y+g.h;
+      const overlapsX=(g.x+g.w>p.x)&&(g.x<p.x+p.w);
+      if(g.vy>=0 && overlapsX && prevBottom<=p.y && newBottom>=p.y){
+        g.y=p.y-g.h; g.vy=0;
+      }
+    }
+    if(hitsLineAtRect(g.x,g.y,g.w,g.h)){
+      g.y=prevY; g.vy=0;
+    }
+
+    // stomp guard
+    if(player.alive && g.alive){
+      const stomp = (player.vy>120) &&
+        rectsOverlap(player.x,player.y,player.w,player.h, g.x,g.y,g.w,g.h) &&
+        (player.y+player.h - g.y) < 26;
+      if(stomp){
+        g.alive = false;
+        g.deadPose = { t:0, frame:1, x:g.x, y:g.y, w:g.w, h:g.h };
+        playSFX("splat", 0.7);
+        player.vy = -520;
+      }
+    }
+
+    if(g.y > H + 160){
+      g.alive = false;
+    }
+  }
+
+  // ===== death states =====
+  function startCapture(){
+    if(playerAnim || pendingModal) return;
+    playSFX("lock", 0.85);
+    playerAnim = { kind:"capture", t:0, frame:1, x:player.x, y:player.y, w:player.w, h:player.h, faceDir: player.faceDir };
+    player.vx=0; player.vy=0;
+    player.alive=false;
+    pendingModal = { title:"You've been captured!", msg:"", atTime: performance.now() + 600 };
+  }
+  function killPlayerByFall(){
+    if(playerAnim || pendingModal) return;
+    player.alive=false;
+    player.vx=0; player.vy=0;
+    pendingModal = { title:"You Fell to Hell!", msg:"", atTime: performance.now() + 80 };
+  }
+  function updatePlayerAnim(dt){
+    if(!playerAnim) return;
+    playerAnim.t += dt;
+    const frameDur = 0.08;
+    const f = Math.min(4, 1 + Math.floor(playerAnim.t / frameDur));
+    playerAnim.frame = f;
+  }
+  function updateGuardDeaths(dt){
+    for(const g of guards){
+      if(!g.deadPose) continue;
+      g.deadPose.t += dt;
+      const frameDur=0.08;
+      const f = Math.min(4, 1 + Math.floor(g.deadPose.t / frameDur));
+      g.deadPose.frame = f;
+    }
+  }
+
+  // ===== reset/start =====
+  function resetLevelState(clearLineToo){
+    const items = currentLevelItems();
+    if(clearLineToo) clearLineAll();
+
+    hideModal();
+    pendingModal = null;
+    playerAnim = null;
+
+    paused=false;
+    pauseWrap.classList.remove('show');
+    tipsOpen=false;
+    tipsWrap.classList.remove('show');
+
+    isTransitioning=false;
+    levelCompleteLatched=false;
+
+    resetDoorsFromLevel(items);
+    singleUseConsumed=new Set();
+    buttonPressedPrev=new Map();
+
+    const st=getPlayerStart(items);
+    player.x=st.x; player.y=st.y;
+    player.vx=0; player.vy=0;
+    player.alive=true; player.won=false;
+    player.grounded=false; player.groundedType=null;
+    player.faceDir=1;
+    jumpQueued=false; prevJumpDown=false;
+
+    exitAnim={active:false,t:0,frame:1};
+
+    guards.length = 0;
+    let gid=1;
+    for(const it of items){
+      if(it.type!=='GUARD') continue;
+      const base=baseToWorld(it.bc,it.br);
+      const gx=base.x+(base.w-GUARD_W)/2;
+      const gy=base.y+(base.h-GUARD_H)/2;
+      guards.push({ id: gid++, x: gx, y: gy, w:GUARD_W, h:GUARD_H, vx: 0, vy: 0, dir: 1, pause: 0, alive: true, deadPose:null });
+    }
+
+    const exit = getExitItem(items);
+    if(!exit){
+      toast(`WARNING: Level ${playIndex+1} has no EXIT item.`);
+    }
+  }
+  function restartLevel(){
+    if(mode!==MODE.PLAY) return;
+    playSFX("confirm", 0.65);
+    resetLevelState(true);
+  }
+
+  // ===== navigation =====
+  function markAndAdvance(){
+    if(isTransitioning || levelCompleteLatched) return;
+    levelCompleteLatched = true;
+    isTransitioning = true;
+
+    const lvlNum = playIndex + 1;
+    markCompleted(lvlNum);
+
+    if(lvlNum >= LEVELS.length){
+      isTransitioning = false;
+      mode = MODE.WIN;
+      return;
+    }
+
+    playIndex = Math.min(playIndex + 1, LEVELS.length-1);
+    resetLevelState(true);
+    playSFX("positive", 0.7);
+    isTransitioning = false;
+  }
+  function skipNext(){
+    if(mode!==MODE.PLAY) return;
+    if(playIndex < LEVELS.length-1){
+      playIndex++;
+      resetLevelState(true);
+      playSFX("confirm", 0.55);
+    }else{
+      playSFX("lock", 0.55);
+    }
+  }
+  function goIntro(){
+    mode = MODE.INTRO;
+    hideModal();
+    pendingModal=null;
+    playerAnim=null;
+    paused=false;
+    pauseWrap.classList.remove('show');
+    tipsOpen=false;
+    tipsWrap.classList.remove('show');
+    setLineLoop(false);
+  }
+  function goSelect(){
+    mode = MODE.SELECT;
+    hideModal();
+    pendingModal=null;
+    playerAnim=null;
+    paused=false;
+    pauseWrap.classList.remove('show');
+    tipsOpen=false;
+    tipsWrap.classList.remove('show');
+    setLineLoop(false);
+  }
+  function startAtLevel(levelNum1){
+    const max = Math.max(1, LEVELS.length);
+    const lvl = clamp(levelNum1, 1, max);
+    playIndex = lvl - 1;
+    mode = MODE.PLAY;
+
+    progress.unlockedMax = Math.max(progress.unlockedMax, lvl);
+    saveProgress();
+
+    resetLevelState(true);
+    playSFX("confirm", 0.6);
+  }
+  function startFromNextUncleared(){
+    const max = Math.max(1, LEVELS.length);
+    progress.unlockedMax = Math.max(1, Math.min(progress.unlockedMax, max));
+    let target=1;
+    for(let i=1;i<=Math.min(progress.unlockedMax, max);i++){
+      if(!isCompleted(i)){ target=i; break; }
+      target=i;
+    }
+    startAtLevel(target);
+  }
+
+  // ===== input =====
+  let tipsOpen=false;
+  let pausedBeforeTips=false;
+
+  function leftDown(){ return keys.has('a')||keys.has('A')||keys.has('ArrowLeft'); }
+  function rightDown(){ return keys.has('d')||keys.has('D')||keys.has('ArrowRight'); }
+  function jumpPressed(){
+    const down=keys.has('w')||keys.has('W')||keys.has('ArrowUp')||keys.has(' ')||keys.has('Space')||keys.has('Space');
+    const just=down && !prevJumpDown;
+    prevJumpDown=down;
+    return just;
+  }
+  function togglePause(){
+    paused = !paused;
+    pauseWrap.classList.toggle('show', paused);
+    playSFX("toggle", 0.6);
+  }
+
+  function showTips(){
+    tipsOpen=true;
+    tipsWrap.classList.add('show');
+    if(mode===MODE.PLAY){
+      pausedBeforeTips = paused;
+      paused = true;
+      pauseWrap.classList.remove('show');
+    }
+    playSFX("toggle", 0.55);
+  }
+  function hideTips(){
+    tipsOpen=false;
+    tipsWrap.classList.remove('show');
+    if(mode===MODE.PLAY){
+      paused = pausedBeforeTips;
+      pauseWrap.classList.toggle('show', paused);
+    }
+    playSFX("toggle", 0.55);
+  }
+  helpBtn.addEventListener('click', ()=>{ if(tipsOpen) hideTips(); else showTips(); });
+  tipsClose.addEventListener('click', hideTips);
+
+  window.addEventListener('keydown',(e)=>{
+    const k=e.key;
+    if(['a','d','w','s','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(k) || e.code==='Space') e.preventDefault();
+    keys.add(e.code==='Space'?'Space':k);
+
+    if(mode===MODE.INTRO){
+      if(k==='ArrowDown' || k==='s' || k==='S'){ menuSel=1; playSFX("toggle", 0.65); }
+      if(k==='ArrowUp' || k==='w' || k==='W'){ menuSel=0; playSFX("toggle", 0.65); }
+      if(k==='Enter' || k===' '){
+        e.preventDefault();
+        if(menuSel===0) startFromNextUncleared();
+        else goSelect();
+      }
+    }else if(mode===MODE.WIN){
+      if(k==='Enter' || k===' ' || k==='Escape'){ e.preventDefault(); goIntro(); }
+    }else if(mode===MODE.SELECT){
+      if(k==='Escape'){ e.preventDefault(); goIntro(); }
+      if(k==='Backspace'){ e.preventDefault(); resetProgress(); }
+    }else if(mode===MODE.PLAY){
+      if(tipsOpen){
+        if(k==='Escape'){ e.preventDefault(); hideTips(); }
+        return;
+      }
+      if(k==='Escape'){
+        e.preventDefault();
+        if(!modalWrap.classList.contains('show')) togglePause();
+      }
+      if(k==='r'||k==='R'){ e.preventDefault(); if(paused){ paused=false; pauseWrap.classList.remove('show'); } restartLevel(); }
+      if(k==='n'||k==='N'){ e.preventDefault(); if(paused){ paused=false; pauseWrap.classList.remove('show'); } skipNext(); }
+      if(k==='q'||k==='Q'){ e.preventDefault(); if(paused){ paused=false; pauseWrap.classList.remove('show'); } goIntro(); }
+    }
+  }, {passive:false});
+
+  window.addEventListener('keyup',(e)=> keys.delete(e.code==='Space'?'Space':e.key));
+
+  // pointer drawing
+  cv.addEventListener('pointerdown',(e)=>{
+    if(mode!==MODE.PLAY || paused || isTransitioning || tipsOpen) return;
+    if(playerAnim || pendingModal || modalWrap.classList.contains('show')) return;
+
+    cv.setPointerCapture(e.pointerId);
+    const p = pointerToCanvas(e);
+
+    if(lineHasAny){
+      toast("One Imaginary Line at a time. Jump off it to erase.");
+      return;
+    }
+    drawing = true;
+    beginLine();
+    lastLineP = null;
+    lineStrokeTo(p);
+    setLineLoop(true);
+  });
+  cv.addEventListener('pointermove',(e)=>{
+    if(mode!==MODE.PLAY || paused || isTransitioning || tipsOpen) return;
+    if(!drawing) return;
+    const p = pointerToCanvas(e);
+    if(!lastLineP) lineStrokeTo(p);
+    else{
+      const bp={ x:p.x-lineOffsetX, y:p.y-lineOffsetY };
+      const dx=bp.x-lastLineP.x, dy=bp.y-lastLineP.y;
+      if(dx*dx+dy*dy>2.2*2.2) lineStrokeTo(p);
+    }
+  });
+  function endPointer(){
+    if(drawing){
+      drawing=false;
+      endLine();
+      lastLineP=null;
+      setLineLoop(false);
+    }
+  }
+  cv.addEventListener('pointerup', endPointer);
+  cv.addEventListener('pointercancel', endPointer);
+
+  // fullscreen
+  async function toggleFullscreen(){
+    try{
+      if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    }catch{ toast('Fullscreen blocked by browser.'); }
+  }
+  fsBtn.addEventListener('click', toggleFullscreen);
+  function updateFullscreenUI(){
+    fsBtn.classList.toggle('hidden', !!document.fullscreenElement);
+  }
+  document.addEventListener('fullscreenchange', updateFullscreenUI);
+
+  // pause buttons
+  pauseResume.addEventListener('click', ()=>{ paused=false; pauseWrap.classList.remove('show'); playSFX("toggle",0.6); });
+  pauseRetry.addEventListener('click', ()=>{ paused=false; pauseWrap.classList.remove('show'); restartLevel(); });
+  pauseSkip.addEventListener('click', ()=>{ paused=false; pauseWrap.classList.remove('show'); skipNext(); });
+  pauseQuit.addEventListener('click', ()=>{ paused=false; pauseWrap.classList.remove('show'); goIntro(); });
+
+  // modal buttons
+  modalRetry.addEventListener('click', ()=>{ hideModal(); if(mode===MODE.PLAY) restartLevel(); else goIntro(); });
+  modalQuit.addEventListener('click', ()=>{ hideModal(); goIntro(); });
+
+  // ===== footsteps =====
+  let stepTimer=0, stepFlip=0;
+  function updateFootsteps(dt){
+    if(mode!==MODE.PLAY) return;
+    if(!player.alive || player.won) return;
+    if(playerAnim || pendingModal || modalWrap.classList.contains('show')) return;
+    if(paused || tipsOpen) return;
+    const walking = player.grounded && Math.abs(player.vx) > 60;
+    if(!walking){ stepTimer=0; return; }
+    stepTimer += dt;
+    if(stepTimer >= 0.22){
+      stepTimer=0;
+      stepFlip ^= 1;
+      playSFX(stepFlip ? "stepA" : "stepB", 0.45);
+    }
+  }
+
+  // ===== win trigger =====
+  function touchExit(){
+    if(exitAnim.active) return;
+    exitAnim.active=true; exitAnim.t=0; exitAnim.frame=1;
+    playSFX("confirm", 0.65);
+  }
+
+  // ===== menu fallback UI =====
+  let menuSel = 0; // 0 play, 1 level select
+  function menuHitTest(x,y){
+    const bx = W*0.58, bw = W*0.30;
+    const playY = H*0.56, selY = H*0.70;
+    const bh = H*0.085;
+    if(x>=bx && x<=bx+bw && y>=playY && y<=playY+bh) return 0;
+    if(x>=bx && x<=bx+bw && y>=selY && y<=selY+bh) return 1;
+    return null;
+  }
+
+  // ===== select layout =====
+  function levelSelectLayout(){
+    const colX=120, colW=520;
+    const top=170;
+    const panelBottom=H-190;
+    const padBottom=140;
+    const listBottom=Math.min(panelBottom, H-padBottom);
+    const rowH=36;
+    const visibleRows=Math.max(1, Math.floor((listBottom-top)/rowH));
+    return { colX, colW, top, listBottom, rowH, visibleRows };
+  }
+  let levelScroll=0;
+  function clampLevelScroll(){
+    const { visibleRows } = levelSelectLayout();
+    const maxScroll = Math.max(0, LEVELS.length - visibleRows);
+    levelScroll = clamp(levelScroll, 0, maxScroll);
+  }
+  function levelSelectHit(x,y){
+    const L=levelSelectLayout();
+    if(x<L.colX || x>L.colX+L.colW) return null;
+    if(y<L.top || y>L.listBottom) return null;
+    const idx = Math.floor((y-L.top)/L.rowH);
+    const levelNum = levelScroll + idx + 1;
+    if(levelNum < 1 || levelNum > LEVELS.length) return null;
+    return levelNum;
+  }
+  function resetProgressHit(x,y){
+    const bx=120, by=H-128, bw=260, bh=34;
+    return (x>=bx && x<=bx+bw && y>=by && y<=by+bh);
+  }
+
+  cv.addEventListener('wheel', (e)=>{
+    if(mode!==MODE.SELECT) return;
+    e.preventDefault();
+    levelScroll += Math.sign(e.deltaY);
+    clampLevelScroll();
+  }, {passive:false});
+
+  cv.addEventListener('click', (e)=>{
+    const p = pointerToCanvas(e);
+
+    if(mode===MODE.INTRO){
+      const hit = menuHitTest(p.x,p.y);
+      if(hit===0){ menuSel=0; startFromNextUncleared(); }
+      else if(hit===1){ menuSel=1; goSelect(); }
+      return;
+    }
+    if(mode===MODE.WIN){ goIntro(); return; }
+    if(mode===MODE.SELECT){
+      if(resetProgressHit(p.x,p.y)){ resetProgress(); return; }
+      const lv = levelSelectHit(p.x,p.y);
+      if(lv){
+        if(isUnlocked(lv)) startAtLevel(lv);
+        else playSFX("lock", 0.6);
+      }
+    }
+  });
+
+  // ===== drawing helpers =====
+  function drawBackground(){
+    const bg = imgs.bg;
+    if(bg && bg.complete){
+      const sx = W / bg.width;
+      const sy = H / bg.height;
+      const s  = Math.max(sx, sy);
+      const dw = bg.width * s;
+      const dh = bg.height * s;
+      const dx = (W - dw) / 2;
+      const dy = (H - dh) / 2;
+      ctx.drawImage(bg, dx, dy, dw, dh);
+    }else{
+      const g = ctx.createLinearGradient(0,0,W,H);
+      g.addColorStop(0, "#050505");
+      g.addColorStop(1, "#000000");
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
+    }
+  }
+  function drawTileRect(r, fill="rgba(255,255,255,0.12)", stroke="rgba(255,255,255,0.18)"){
+    ctx.fillStyle = fill;
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(r.x, r.y, r.w, r.h);
+  }
+
+  function drawLevelNameHUD(){
+    const lv = LEVELS[playIndex];
+    const name = (lv && lv.name) ? String(lv.name) : `Level ${playIndex+1}`;
+    const label = `Level ${playIndex+1}: ${name}`;
+
+    ctx.save();
+    ctx.font="900 18px system-ui";
+    const padX=14, padY=10;
+    const tw=ctx.measureText(label).width;
+    const bw=tw+padX*2;
+    const bh=34;
+    const x=(W-bw)/2;
+    const y=14;
+    ctx.fillStyle="rgba(0,0,0,0.40)";
+    ctx.strokeStyle="rgba(255,255,255,0.18)";
+    ctx.lineWidth=2;
+    ctx.fillRect(x,y,bw,bh);
+    ctx.strokeRect(x,y,bw,bh);
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    ctx.fillText(label, x+padX, y+24);
+    ctx.restore();
+  }
+
+  // ===== entity drawing =====
+  function drawItems(items){
+    for(let i=0;i<items.length;i++){
+      const it=items[i];
+
+      if(it.type==='DOOR'){
+        const isOpen = !!doorOpenByIndex.get(i);
+        if(isOpen) continue;
+      }
+
+      if(it.type==='PLATFORM'){
+        const r=baseToWorld(it.bc,it.br);
+        const im=imgs.platform;
+        if(im && im.complete) ctx.drawImage(im, r.x,r.y,r.w,r.h);
+        else drawTileRect(r, "rgba(255,255,255,0.10)", "rgba(255,255,255,0.22)");
+      }else if(it.type==='DOOR'){
+        const r=baseToWorld(it.bc,it.br);
+        const num = clamp(parseInt(it.num||1,10),1,3);
+        const im = num===1?imgs.door1 : num===2?imgs.door2 : imgs.door3;
+        if(im && im.complete) ctx.drawImage(im, r.x,r.y,r.w,r.h);
+        else drawTileRect(r, "rgba(0,150,140,0.35)", "rgba(255,255,255,0.22)");
+      }else if(it.type==='BUTTON'){
+        const r=itemToSubRect(it);
+        const num = clamp(parseInt(it.num||1,10),1,3);
+        const im = num===1?imgs.button1 : num===2?imgs.button2 : imgs.button3;
+        if(im && im.complete) ctx.drawImage(im, r.x,r.y,r.w,r.h);
+        else drawTileRect(r, "rgba(255,140,0,0.22)", "rgba(255,140,0,0.45)");
+      }
+    }
+  }
+
+  function drawExit(items){
+    const exit = getExitItem(items);
+    if(!exit) return;
+    const r=baseToWorld(exit.bc, exit.br);
+
+    let img=imgs.exit1;
+    if(exitAnim.active){
+      img = exitAnim.frame===1?imgs.exit1 : exitAnim.frame===2?imgs.exit2 : exitAnim.frame===3?imgs.exit3 : imgs.exit4;
+    }
+    if(img && img.complete) ctx.drawImage(img, r.x, r.y, r.w, r.h);
+    else{
+      drawTileRect(r, "rgba(255,255,255,0.10)", "rgba(255,255,255,0.32)");
+      ctx.strokeStyle="rgba(255,140,0,0.9)";
+      ctx.lineWidth=4;
+      ctx.strokeRect(r.x+6,r.y+6,r.w-12,r.h-12);
+    }
+  }
+
+  function drawLaserBeams(items, beams){
+    for(const beam of beams){
+      const thickness=12;
+      const dx = beam.ex - beam.sx;
+      const dy = beam.ey - beam.sy;
+      const length = Math.hypot(dx,dy);
+      if(length<=2) continue;
+
+      ctx.save();
+      ctx.globalAlpha=0.70;
+      ctx.translate(beam.sx, beam.sy);
+      ctx.rotate(Math.atan2(dy,dx));
+      ctx.fillStyle="rgba(255,0,0,0.85)";
+      ctx.fillRect(0, -thickness/2, length, thickness);
+      ctx.restore();
+    }
+
+    for(const it of items){
+      if(it.type!=='LASER') continue;
+      const {rot}=laserDirVec(it.dir||'R');
+      const pod=imgs.laserPod;
+      const r=itemToSubRect(it);
+      if(pod && pod.complete){
+        const POD_SCALE=0.70;
+        const w=pod.width*POD_SCALE, h=pod.height*POD_SCALE;
+        const cx=r.x+r.w/2, cy=r.y+r.h/2;
+        ctx.save();
+        ctx.translate(cx,cy);
+        ctx.rotate(rot);
+        ctx.drawImage(pod, -w/2, -h/2, w, h);
+        ctx.restore();
+      }else{
+        drawTileRect(r, "rgba(255,0,0,0.15)", "rgba(255,0,0,0.45)");
+      }
+    }
+  }
+
+  function drawGuards(){
+    for(const g of guards){
+      if(!g.alive){
+        if(g.deadPose){
+          const f=g.deadPose.frame||4;
+          const img = f===1?imgs.guardx1 : f===2?imgs.guardx2 : f===3?imgs.guardx3 : imgs.guardx4;
+          if(img && img.complete) ctx.drawImage(img, g.deadPose.x, g.deadPose.y, g.deadPose.w, g.deadPose.h);
+          else{
+            ctx.globalAlpha=0.6;
+            drawTileRect({x:g.deadPose.x,y:g.deadPose.y,w:g.deadPose.w,h:g.deadPose.h}, "rgba(255,140,0,0.12)", "rgba(255,255,255,0.20)");
+            ctx.globalAlpha=1;
+          }
+        }
+        continue;
+      }
+      const walking = Math.abs(g.vx)>5 && g.pause<=0;
+      const frame = (walking ? (Math.floor((performance.now()/150)%2)===0 ? imgs.guard1 : imgs.guard2) : imgs.guard1);
+
+      ctx.save();
+      ctx.translate(g.x+g.w/2, g.y+g.h/2);
+      if(g.dir<0) ctx.scale(-1,1);
+
+      if(frame && frame.complete){
+        ctx.drawImage(frame, -g.w/2, -g.h/2, g.w, g.h);
+      }else{
+        ctx.fillStyle="rgba(30,120,255,0.65)";
+        ctx.fillRect(-g.w/2, -g.h/2, g.w, g.h);
+        ctx.strokeStyle="rgba(255,255,255,0.9)";
+        ctx.lineWidth=3;
+        ctx.strokeRect(-g.w/2+2, -g.h/2+2, g.w-4, g.h-4);
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawPlayerBaseSprite(x,y,w,h,faceDir){
+    const grounded=player.grounded;
+    const walking = grounded && Math.abs(player.vx)>20;
+    const jumping = !grounded;
+
+    let img=imgs.mime1;
+    if(jumping) img=imgs.mime2;
+    else if(walking) img = (Math.floor((performance.now()/140)%2)===0) ? imgs.mime1 : imgs.mime2;
+
+    ctx.save();
+    ctx.translate(x+w/2, y+h/2);
+    if(faceDir<0) ctx.scale(-1,1);
+
+    if(img && img.complete){
+      ctx.drawImage(img, -w/2, -h/2, w, h);
+    }else{
+      ctx.fillStyle="rgba(255,140,0,0.55)";
+      ctx.fillRect(-w/2, -h/2, w, h);
+      ctx.strokeStyle="rgba(255,255,255,0.95)";
+      ctx.lineWidth=3;
+      ctx.strokeRect(-w/2+2, -h/2+2, w-4, h-4);
+    }
+    ctx.restore();
+  }
+
+  function drawPlayer(){
+    if(playerAnim && playerAnim.kind==="explode"){
+      const f=playerAnim.frame||4;
+      const img = f===1?imgs.mimex1 : f===2?imgs.mimex2 : f===3?imgs.mimex3 : imgs.mimex4;
+      if(img && img.complete) ctx.drawImage(img, playerAnim.x, playerAnim.y, playerAnim.w, playerAnim.h);
+      else{
+        ctx.globalAlpha=0.8;
+        drawTileRect({x:playerAnim.x,y:playerAnim.y,w:playerAnim.w,h:playerAnim.h}, "rgba(255,0,0,0.18)", "rgba(255,0,0,0.45)");
+        ctx.globalAlpha=1;
+      }
+      return;
+    }
+    if(playerAnim && playerAnim.kind==="capture"){
+      drawPlayerBaseSprite(playerAnim.x, playerAnim.y, playerAnim.w, playerAnim.h, playerAnim.faceDir||1);
+      return;
+    }
+    if(!player.alive) return;
+    drawPlayerBaseSprite(player.x, player.y, player.w, player.h, player.faceDir);
+  }
+
+  function drawCaptureOverlay(){
+    if(!playerAnim || playerAnim.kind!=="capture") return;
+    const f=playerAnim.frame||4;
+    const img = f===1?imgs.cap1 : f===2?imgs.cap2 : f===3?imgs.cap3 : imgs.cap4;
+    const scale=1.35;
+    const w=playerAnim.w*scale, h=playerAnim.h*scale;
+    const x=playerAnim.x + (playerAnim.w-w)/2;
+    const y=playerAnim.y + (playerAnim.h-h)/2;
+
+    if(img && img.complete) ctx.drawImage(img, x,y,w,h);
+    else{
+      ctx.save();
+      ctx.globalAlpha=0.9;
+      ctx.strokeStyle="rgba(255,255,255,0.85)";
+      ctx.lineWidth=4;
+      for(let i=0;i<5;i++){
+        const bx=x + (i+1)*(w/6);
+        ctx.beginPath();
+        ctx.moveTo(bx, y+8);
+        ctx.lineTo(bx, y+h-8);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawHand(){
+    if(mode!==MODE.PLAY) return;
+    if(!player.alive || player.won) return;
+    if(playerAnim) return;
+
+    const im=imgs.hand;
+    const w=48, h=43;
+
+    const facingLeft = player.faceDir < 0;
+    const worldAnchor = { x: player.x + (facingLeft ? -50 : 80), y: player.y + 58 };
+    const faceX = player.x + player.w * 0.58;
+    const faceY = player.y + player.h * 0.35;
+
+    let dx = cursorW.x - faceX;
+    let dy = cursorW.y - faceY;
+    if(facingLeft) dx = -dx;
+
+    const aimAngle = Math.atan2(dy, dx);
+    const defaultAngle = Math.atan2(-h, w);
+    const rot = aimAngle - defaultAngle;
+
+    ctx.save();
+    ctx.translate(worldAnchor.x, worldAnchor.y);
+    if(facingLeft){ ctx.scale(-1,1); ctx.translate(-w,0); }
+    ctx.rotate(rot);
+
+    if(im && im.complete){
+      const handAnchor = { x:4, y:16 };
+      ctx.translate(-handAnchor.x, handAnchor.y);
+      ctx.drawImage(im, 0, -h, w, h);
+    }else{
+      ctx.fillStyle="rgba(255,255,255,0.25)";
+      ctx.fillRect(0,-h,w,h);
+    }
+    ctx.restore();
+  }
+
+  function drawIntro(){
+    const im = (menuSel===0 ? imgs.menuPlay : imgs.menuLevel);
+    if(im && im.complete){
+      ctx.drawImage(im, 0, 0, W, H);
+      return;
+    }
+    ctx.save();
+    ctx.fillStyle="rgba(0,0,0,0.45)";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    ctx.font="900 64px system-ui";
+    ctx.fillText("CRIME MIME", 90, 140);
+
+    ctx.fillStyle="rgba(255,255,255,0.70)";
+    ctx.font="700 18px system-ui";
+    ctx.fillText("Enter = select   •   Arrows = move/jump   •   Draw for Imaginary Line", 92, 175);
+
+    const bx = W*0.58, bw = W*0.30;
+    const playY = H*0.56, selY = H*0.70;
+    const bh = H*0.085;
+
+    function drawBtn(y, label, selected){
+      ctx.fillStyle = selected ? "rgba(255,140,0,0.20)" : "rgba(255,255,255,0.10)";
+      ctx.strokeStyle = selected ? "rgba(255,140,0,0.55)" : "rgba(255,255,255,0.18)";
+      ctx.lineWidth = 3;
+      ctx.fillRect(bx, y, bw, bh);
+      ctx.strokeRect(bx, y, bw, bh);
+      ctx.fillStyle="rgba(255,255,255,0.92)";
+      ctx.font="900 28px system-ui";
+      ctx.fillText(label, bx+28, y+bh*0.63);
+    }
+    drawBtn(playY, "Play", menuSel===0);
+    drawBtn(selY, "Level Select", menuSel===1);
+    ctx.restore();
+  }
+
+  function drawWin(){
+    const im = imgs.youWin;
+    if(im && im.complete){
+      ctx.drawImage(im, 0, 0, W, H);
+      return;
+    }
+    ctx.save();
+    ctx.fillStyle="rgba(0,0,0,0.55)";
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(255,140,0,0.95)";
+    ctx.font="900 72px system-ui";
+    ctx.fillText("YOU WIN", 90, 160);
+    ctx.fillStyle="rgba(255,255,255,0.75)";
+    ctx.font="700 18px system-ui";
+    ctx.fillText("Press Enter to return.", 92, 200);
+    ctx.restore();
+  }
+
+  function drawLevelSelect(){
+    clampLevelScroll();
+    const L=levelSelectLayout();
+
+    ctx.save();
+    ctx.fillStyle="rgba(0,0,0,0.40)";
+    ctx.fillRect(80, 110, 620, H-190);
+    ctx.strokeStyle="rgba(255,255,255,0.22)";
+    ctx.lineWidth=2;
+    ctx.strokeRect(80, 110, 620, H-190);
+
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    ctx.font="800 28px system-ui";
+    ctx.fillText("LEVEL SELECT", 120, 155);
+
+    ctx.font="700 18px system-ui";
+    for(let row=0; row<L.visibleRows; row++){
+      const i = levelScroll + row + 1;
+      if(i>LEVELS.length) break;
+      const y = L.top + row*L.rowH;
+
+      const unlocked=isUnlocked(i);
+      const done=isCompleted(i);
+      const hover = (levelSelectHit(cursorW.x,cursorW.y) === i);
+
+      if(hover){
+        ctx.fillStyle = unlocked ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.07)";
+        ctx.fillRect(L.colX, y-24, L.colW, 30);
+      }
+      ctx.fillStyle = unlocked ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.35)";
+      ctx.fillText(`Level ${i}${done?" ✓":""}`, L.colX+6, y);
+    }
+
+    const bx=120, by=H-128, bw=260, bh=34;
+    const hoverReset = resetProgressHit(cursorW.x,cursorW.y);
+    ctx.fillStyle = hoverReset ? "rgba(255,140,0,0.18)" : "rgba(255,255,255,0.10)";
+    ctx.strokeStyle = "rgba(255,140,0,0.35)";
+    ctx.lineWidth = 2;
+    ctx.fillRect(bx,by,bw,bh);
+    ctx.strokeRect(bx,by,bw,bh);
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    ctx.font="800 14px system-ui";
+    ctx.fillText("Reset Progress", bx+14, by+22);
+
+    ctx.fillStyle="rgba(255,255,255,0.65)";
+    ctx.font="700 14px system-ui";
+    ctx.fillText("Mouse wheel = scroll   •   Esc = back   •   Backspace = reset", 120, H-150);
+
+    ctx.restore();
+  }
+
+  // ===== physics helpers =====
+  function resolveLinePenetrationEntity(ent, prevX, prevY){
+    if(!hitsLineAtRect(ent.x,ent.y,ent.w,ent.h)) return;
+    for(let i=0;i<22;i++){
+      if(!hitsLineAtRect(ent.x,ent.y,ent.w,ent.h)) return;
+      ent.y-=1;
+    }
+    ent.x=prevX; ent.y=prevY;
+    ent.vx=0; ent.vy=0;
+  }
+
+  // ✅ NEW: strong platform/door collision (prevents tunneling through platforms)
+  function overlapAnySolid(ent, solids){
+    for(const s of solids){
+      if(rectsOverlap(ent.x,ent.y,ent.w,ent.h, s.x,s.y,s.w,s.h)) return s;
+    }
+    return null;
+  }
+
+  function moveWithSolidsAxis(ent, solids, axis, delta, onLand){
+    // step to prevent tunneling through thin geometry during fast motion / large dt
+    const maxStep = 8; // px
+    const steps = Math.max(1, Math.ceil(Math.abs(delta) / maxStep));
+    const step = delta / steps;
+
+    for(let i=0;i<steps;i++){
+      const prevX = ent.x, prevY = ent.y;
+
+      if(axis === 'x') ent.x += step;
+      else ent.y += step;
+
+      let hit = overlapAnySolid(ent, solids);
+      if(!hit) continue;
+
+      if(axis === 'x'){
+        // resolve horizontally by snapping to edge
+        if(step > 0) ent.x = hit.x - ent.w;
+        else         ent.x = hit.x + hit.w;
+        ent.vx = 0;
+
+        // if still overlapping (stacked solids), revert
+        if(overlapAnySolid(ent, solids)){
+          ent.x = prevX;
+          ent.vx = 0;
+        }
+      }else{
+        // resolve vertically by snapping to top/bottom
+        if(step > 0){
+          // falling onto solid
+          ent.y = hit.y - ent.h;
+          ent.vy = 0;
+          if(onLand) onLand(hit);
+        }else{
+          // head bump
+          ent.y = hit.y + hit.h;
+          ent.vy = 0;
+        }
+
+        if(overlapAnySolid(ent, solids)){
+          ent.y = prevY;
+          ent.vy = 0;
+        }
+      }
+    }
+  }
+
+  // ===== death/win anim =====
+  function updateExitAnim(dt){
+    if(!exitAnim.active) return;
+    exitAnim.t += dt;
+    if(exitAnim.frame<4 && exitAnim.t>=0.08){
+      exitAnim.t=0; exitAnim.frame++;
+    }
+    if(exitAnim.frame===4 && exitAnim.t>=0.22){
+      player.won=true;
+      exitAnim.active=false;
+      markAndAdvance();
+    }
+  }
+
+  // ===== game update =====
+  function update(dt){
+    ensureMusicAlwaysPlaying();
+    ensureLineImage();
+
+    // reset per-frame line movement record
+    lineMovedThisFrame = false;
+    lineDeltaThisFrame.dx = 0;
+    lineDeltaThisFrame.dy = 0;
+
+    if(pendingModal && performance.now() >= pendingModal.atTime){
+      showModal(pendingModal.title, pendingModal.msg || "");
+      pendingModal = null;
+    }
+
+    if(mode!==MODE.PLAY) return;
+
+    if(exitAnim.active && !tipsOpen){
+      updateExitAnim(dt);
+      return;
+    }
+
+    if(paused || tipsOpen || isTransitioning) return;
+
+    updatePlayerAnim(dt);
+    updateGuardDeaths(dt);
+
+    const items=currentLevelItems();
+    const solids=getSolidsRects(items);
+    const beams=computeLaserBeams(items, solids);
+
+    if(!player.alive || player.won) return;
+
+    // movement
+    const input=(rightDown()?1:0)-(leftDown()?1:0);
+    const targetVx=input*MAX_SPEED;
+    const accel=(player.grounded?ACCEL_GROUND:ACCEL_AIR);
+    const dv=targetVx-player.vx;
+    const maxDelta=accel*dt;
+    player.vx += clamp(dv,-maxDelta,maxDelta);
+
+    if(input===0){
+      player.vx=damp(player.vx, player.grounded?STOP_DAMP_GROUND:STOP_DAMP_AIR, dt);
+      if(Math.abs(player.vx)<0.5) player.vx=0;
+    }
+    if(player.vx>8) player.faceDir=1;
+    else if(player.vx<-8) player.faceDir=-1;
+
+    if(jumpPressed()) jumpQueued=true;
+
+    player.vy += GRAV*dt;
+
+    const prevX=player.x, prevY=player.y;
+    player.grounded=false; player.groundedType=null;
+
+    // X (with anti-tunnel)
+    const desiredDX = player.vx * dt;
+    player.x = clamp(player.x, -200, W+200);
+
+    moveWithSolidsAxis(player, solids, 'x', desiredDX, null);
+
+    // push line when running into it (keeps your behavior)
+    if(player.vx!==0 && hitsLineSide(player)){
+      const pushDX = clamp(desiredDX, -PUSH_MAX_PER_FRAME, PUSH_MAX_PER_FRAME);
+      if(Math.abs(pushDX) > 0.001){
+        const oldOX = lineOffsetX;
+        pushLineBy(pushDX, 0);
+
+        let k=0;
+        while(k++<6 && hitsLineSide(player)){
+          pushLineBy(sign(pushDX)*2, 0);
+        }
+        if(hitsLineSide(player)){
+          lineOffsetX = oldOX; lineDirty = true;
+          player.x = prevX;
+          player.vx = 0;
+          lineDeltaThisFrame.dx = 0;
+        }
+      }else{
+        player.x = prevX;
+        player.vx = 0;
+      }
+    }
+
+    // Y (with anti-tunnel)
+    const desiredDY = player.vy * dt;
+    moveWithSolidsAxis(player, solids, 'y', desiredDY, ()=>{
+      player.grounded=true;
+      player.groundedType='platform';
+    });
+
+    // line vertical collisions + lifting
+    if(hitsLineAtRect(player.x,player.y,player.w,player.h)){
+      if(player.vy < 0){
+        const pushDY = clamp(desiredDY, -LIFT_MAX_PER_FRAME, 0);
+        if(pushDY < 0){
+          const oldY=lineOffsetY;
+          pushLineBy(0, pushDY);
+
+          let k=0;
+          while(k++<18 && hitsLineAtRect(player.x,player.y,player.w,player.h)){
+            pushLineBy(0,-1);
+          }
+          if(hitsLineAtRect(player.x,player.y,player.w,player.h)){
+            lineOffsetY=oldY; lineDirty=true;
+            player.y=prevY; player.vy=0;
+            lineDeltaThisFrame.dy = 0;
+          }
+        }else{
+          player.y=prevY; player.vy=0;
+        }
+      }else{
+        player.y=prevY;
+        if(player.vy>0){
+          player.vy=0;
+          player.grounded=true; player.groundedType='line';
+        }else{
+          player.vy=0;
+        }
+      }
+    }
+    resolveLinePenetrationEntity(player, prevX, prevY);
+
+    // jump off line clears it
+    if(jumpQueued && player.grounded){
+      const jumpedFromLine = (player.groundedType === 'line');
+      player.vy = -JUMP_V;
+      player.grounded=false; player.groundedType=null;
+      jumpQueued=false;
+      playSFX("jump", 0.7);
+      if(jumpedFromLine) clearLineAll();
+    }
+
+    if(player.y > H + 140) killPlayerByFall();
+
+    // doors/buttons (requires lineMovedThisFrame which is set by pushLineBy)
+    checkButtons(items);
+
+    // Guards:
+    for(const g of guards){
+      shoveGuardByLineDelta(g, solids);
+    }
+    const solidsNow=getSolidsRects(items);
+    for(const g of guards){
+      guardStep(g, dt, solidsNow, items, beams);
+    }
+
+    // Lasers damage (player + guards)
+    lasersAffectEntities(solidsNow, items, beams);
+
+    // guard LOS capture
+    for(const g of guards){
+      if(!g.alive) continue;
+      if(guardSeesPlayer(g, solidsNow)){ startCapture(); break; }
+    }
+
+    // EXIT touch
+    const exit=getExitItem(items);
+    if(exit && !exitAnim.active){
+      const r=baseToWorld(exit.bc, exit.br);
+      const pad=14;
+      const ex={x:r.x-pad,y:r.y-pad,w:r.w+pad*2,h:r.h+pad*2};
+      const footX = player.x + player.w*0.5;
+      const footY = player.y + player.h - 6;
+      const feetInside = (footX>=r.x && footX<=r.x+r.w && footY>=r.y && footY<=r.y+r.h);
+
+      if(rectsOverlap(player.x,player.y,player.w,player.h, ex.x,ex.y,ex.w,ex.h) || feetInside){
+        touchExit();
+      }
+    }
+  }
+
+  // ===== render =====
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    drawBackground();
+
+    if(mode===MODE.INTRO){
+      drawIntro();
+      return;
+    }
+    if(mode===MODE.SELECT){
+      drawLevelSelect();
+      return;
+    }
+    if(mode===MODE.WIN){
+      drawWin();
+      return;
+    }
+
+    const items=currentLevelItems();
+    const solids=getSolidsRects(items);
+    const beams=computeLaserBeams(items, solids);
+
+    drawItems(items);
+    drawExit(items);
+    drawLaserBeams(items, beams);
+
+    ctx.save();
+    ctx.translate(lineOffsetX, lineOffsetY);
+    ctx.drawImage(lineCanvas,0,0);
+    ctx.restore();
+
+    drawGuards();
+    drawPlayer();
+    drawCaptureOverlay();
+    drawHand();
+
+    drawLevelNameHUD();
+
+    ctx.save();
+    ctx.fillStyle="rgba(255,255,255,0.24)";
+    ctx.font="700 12px system-ui";
+    ctx.fillText(`Esc Pause • R Retry • N Skip • Q Quit`, 14, H-18);
+    ctx.restore();
+  }
+
+  // ===== loop =====
+  function tick(now){
+    const dt = Math.min(0.033, (now-(tick._last||now))/1000);
+    tick._last = now;
+
+    update(dt);
+    updateFootsteps(dt);
+    render();
+    updateToast();
+    updateFullscreenUI();
+
+    requestAnimationFrame(tick);
+  }
+
+  // ===== boot =====
+  async function boot(){
+    await loadAllImages();
+    await loadLevels();
+    progress.unlockedMax = Math.max(1, Math.min(progress.unlockedMax, LEVELS.length));
+    saveProgress();
+    goIntro();
+    requestAnimationFrame(tick);
+  }
+
+  boot();
+
+})();
+</script>
+</body>
+</html>
